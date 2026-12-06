@@ -6,7 +6,7 @@ Console.WriteLine($"Question: {sentence.IsQuestion}");
 
 IEnumerable<string> words = sentence.Split(
     ' ', StringSplitOptions.RemoveEmptyEntries);
-if (words.Any())
+if (sentence.WordCount() > 0)
     Console.WriteLine($"First word: {words[0]}");
 
 public static class StringExtensions

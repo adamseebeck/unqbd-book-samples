@@ -1,3 +1,7 @@
+## Get a free paperback with Premium
+
+Join Premium on the website for $49 a year. Your first annual membership includes the full digital library and one eligible paperback, with shipping to supported countries included. Join at [unqbd.com/go/ai2-readme](https://www.unqbd.com/go/ai2-readme).
+
 # AI-Powered Applications with .NET Fundamentals, Second Edition: Companion Code
 
 Companion code for *AI-Powered Applications with .NET Fundamentals, Second Edition* by Adam Seebeck: Contoso Support Copilot, built up chapter by chapter with .NET 11 and Microsoft.Extensions.AI. Every `ChapterNN` folder is the complete solution at the end of that chapter, and every chapter runs without an AI account.

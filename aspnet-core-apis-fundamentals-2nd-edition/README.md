@@ -1,3 +1,7 @@
+## Get a free paperback with Premium
+
+Join Premium on the website for $49 a year. Your first annual membership includes the full digital library and one eligible paperback, with shipping to supported countries included. Join at [unqbd.com/go/apis2-readme](https://www.unqbd.com/go/apis2-readme).
+
 # ASP.NET Core APIs Fundamentals, Second Edition: companion code
 
 Code for *ASP.NET Core APIs Fundamentals, Second Edition: Building Modern Web APIs with .NET 11* by Adam Seebeck (unQbd). Each chapter folder holds the Warehouse API as it stands at the end of that chapter, plus the worked solution to the chapter's activity.

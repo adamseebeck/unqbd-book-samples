@@ -1,3 +1,7 @@
+## Get a free paperback with Premium
+
+Join Premium on the website for $49 a year. Your first annual membership includes the full digital library and one eligible paperback, with shipping to supported countries included. Join at [unqbd.com/go/blazor3-readme](https://www.unqbd.com/go/blazor3-readme).
+
 # Blazor Fundamentals, Third Edition: companion code
 
 The code is in Samples. Paths printed in the book start there.

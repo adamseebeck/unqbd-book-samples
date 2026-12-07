@@ -1,3 +1,7 @@
+## Get a free paperback with Premium
+
+Join Premium on the website for $49 a year. Your first annual membership includes the full digital library and one eligible paperback, with shipping to supported countries included. Join at [unqbd.com/go/asp2-readme](https://www.unqbd.com/go/asp2-readme).
+
 # ASP.NET Core Fundamentals, Second Edition: companion code
 
 Code for *ASP.NET Core Fundamentals: Building Modern Web Applications with .NET 11* by Adam Seebeck (unQbd).

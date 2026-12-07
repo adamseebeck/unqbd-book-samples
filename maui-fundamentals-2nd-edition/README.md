@@ -1,3 +1,7 @@
+## Get a free paperback with Premium
+
+Join Premium on the website for $49 a year. Your first annual membership includes the full digital library and one eligible paperback, with shipping to supported countries included. Join at [unqbd.com/go/maui2-readme](https://www.unqbd.com/go/maui2-readme).
+
 # .NET MAUI Fundamentals, Second Edition: companion code
 
 Companion code for *.NET MAUI Fundamentals, Second Edition* by Adam Seebeck: the Inventory application built across 16 chapters with .NET 11. The code is in the `Samples` folder; paths in the book such as `Samples/Inventory.App` refer to it. Keep the whole `Samples` folder together: every project uses its `global.json`, `Directory.Build.props` and `NuGet.Config`, and the activity projects build the source in `Inventory.App` and `Inventory.Core` through relative paths.

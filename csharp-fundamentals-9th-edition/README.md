@@ -1,3 +1,7 @@
+## Get a free paperback with Premium
+
+Join Premium on the website for $49 a year. Your first annual membership includes the full digital library and one eligible paperback, with shipping to supported countries included. Join at [unqbd.com/go/cs9-readme](https://www.unqbd.com/go/cs9-readme).
+
 # C# Fundamentals ninth edition: examples
 
 For students working through the book. The examples use C# 15 and .NET 11. Install the current .NET 11 SDK (version 11.0.100 or later) from the [official .NET 11 download page](https://dotnet.microsoft.com/en-us/download/dotnet/11.0). The included global.json files select it.

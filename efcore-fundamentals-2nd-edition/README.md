@@ -1,3 +1,7 @@
+## Get a free paperback with Premium
+
+Join Premium on the website for $49 a year. Your first annual membership includes the full digital library and one eligible paperback, with shipping to supported countries included. Join at [unqbd.com/go/ef2-readme](https://www.unqbd.com/go/ef2-readme).
+
 # Entity Framework Core Fundamentals, Second Edition: companion code
 
 Companion code for *Entity Framework Core Fundamentals, Second Edition* by Adam Seebeck. The book builds one application, **Retail**, from Chapter 1 to Chapter 16 with .NET 11 and EF Core 11. Each `ChapterNN` folder holds the Retail project as it stands at the end of that chapter.

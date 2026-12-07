@@ -1,6 +1,6 @@
 # LibraryDesk at the end of Chapter 2
 
-This is the cumulative project at the end of Chapter 2. To continue with the next chapter, work in a copy of this complete folder. To follow Chapter 2 from its beginning, use the previous checkpoint instead.
+This is the cumulative project at the end of Chapter 2. To continue with the next chapter, work in a copy of this complete folder. To follow Chapter 2 from its beginning, start from an empty working folder instead.
 
 ## Open, build and run in Visual Studio
 

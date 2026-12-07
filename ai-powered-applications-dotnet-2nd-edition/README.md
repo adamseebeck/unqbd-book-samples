@@ -62,7 +62,7 @@ dotnet test
 - JSON answers follow the format the code asks for, so parsing and validation code runs for real.
 - Token counts are estimates (about four characters per token), so the cost lines are illustrations.
 - Offline embeddings are hashed word vectors. Texts that share words get similar vectors, but synonyms do not, and the vectors cannot be mixed with a real model's vectors.
-- From Chapter 8 on, offline grounded answers quote the first sentence of each source and cite it, so citation checks run without a model.
+- From Chapter 8 on, offline grounded answers quote the first sentence of up to two sources and cite each one, so citation checks run without a model.
 - From Chapter 10 on, the offline client calls the tools that an agent's instructions name, in that order, with the user's message as every text argument, so function invocation runs for real; only the decisions are scripted. A draft that receives a knowledge answer restates it without the citation markers.
 - In Chapter 9, the LLM judges need a model. Offline, the deterministic metrics run: retrieval precision and recall, citation usefulness, and source overlap. The check also runs `GroundednessEvaluator` against a scripted stand-in for the judge model, which returns fixed verdicts for two example answers.
 

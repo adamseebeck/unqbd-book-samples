@@ -21,7 +21,7 @@ public static class ChapterCheck
         Console.WriteLine($"Contoso Support Copilot: Chapter 8 check (chat provider: {chat?.ProviderName}, model: {chat?.DefaultModelId})");
         if (chat?.ProviderName == "Offline")
         {
-            Console.WriteLine("Offline provider: a grounded answer quotes the first sentence of each source and cites it; a real model writes its own answer.");
+            Console.WriteLine("Offline provider: a grounded answer quotes the first sentence of up to two sources and cites each one; a real model writes its own answer.");
         }
 
         // The sample articles must be in the vector store; with Azure AI Search, this fills the index.

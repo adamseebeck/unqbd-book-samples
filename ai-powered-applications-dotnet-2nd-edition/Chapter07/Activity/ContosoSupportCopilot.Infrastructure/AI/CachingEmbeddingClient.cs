@@ -36,7 +36,7 @@ public sealed class CachingEmbeddingClient : IEmbeddingClient
         }
 
         var result = await _inner.GenerateAsync(text, options, cancellationToken);
-        _cache.Set(key, result, new MemoryCacheEntryOptions { SlidingExpiration = SlidingExpiration });
+        _cache.Set(key, result, new MemoryCacheEntryOptions { Size = 1, SlidingExpiration = SlidingExpiration });
         return result;
     }
 

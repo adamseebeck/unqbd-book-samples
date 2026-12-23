@@ -14,8 +14,11 @@ public class MoneyModelBinder : IModelBinder
 
         if (amountResult != ValueProviderResult.None && currencyResult != ValueProviderResult.None)
         {
-            // Read the number the way the sender wrote it (12.50 or 12,50)
-            if (decimal.TryParse(amountResult.FirstValue, amountResult.Culture, out var amount) &&
+            // Forms use the server's number format, query strings always 12.50.
+            // Float allows no thousands separator, so 12,50 never becomes 1250.
+            if (decimal.TryParse(amountResult.FirstValue,
+                    System.Globalization.NumberStyles.Float,
+                    amountResult.Culture, out var amount) &&
                 !string.IsNullOrEmpty(currencyResult.FirstValue))
             {
                 try
@@ -61,7 +64,8 @@ public class MoneyModelBinder : IModelBinder
         if (string.IsNullOrWhiteSpace(input)) return false;
 
         var parts = input.Split(' ', StringSplitOptions.RemoveEmptyEntries);
-        if (parts.Length == 2 && decimal.TryParse(parts[0], culture, out var amt))
+        if (parts.Length == 2 && decimal.TryParse(parts[0],
+                System.Globalization.NumberStyles.Float, culture, out var amt))
         {
             try
             {

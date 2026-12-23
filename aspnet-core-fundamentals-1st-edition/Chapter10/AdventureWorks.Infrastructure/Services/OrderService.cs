@@ -185,11 +185,6 @@ public class OrderService
                 return Result.Failure(
                     "Inventory was modified by another transaction. Please retry.");
             }
-            catch (Exception)
-            {
-                await transaction.RollbackAsync();
-                throw;
-            }
         });
     }
 

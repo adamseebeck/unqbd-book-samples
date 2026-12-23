@@ -145,14 +145,15 @@ app.MapPost("/api/auth/refresh", async (
     if (refreshToken == null)
         return Results.Unauthorized();
 
-    // End every session of this user
+    // Revoke every refresh token of this user. Access tokens already
+    // issued work until they expire, and page sign-ins (cookies) stay valid.
     Task EndSessionsAsync() => dbContext.RefreshTokens
         .Where(r => r.UserId == refreshToken.UserId && r.Revoked == null)
         .ExecuteUpdateAsync(setters => setters
             .SetProperty(r => r.Revoked, DateTime.UtcNow));
 
     // A replaced token is used again, so someone may have a copy
-    if (refreshToken.IsRevoked)
+    if (refreshToken.ReplacedByToken != null)
         await EndSessionsAsync();
 
     if (!refreshToken.IsActive)

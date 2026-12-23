@@ -21,7 +21,7 @@ Pages to try:
 - /Orders/Details/2 (Completed; the Process Refund button needs a user in the Admin role)
 - /Admin/Users
 
-The Cart link in the menu has no page yet. The chapter builds only the component.
+The two Cart links on the home page have no page yet. The chapter builds only the component.
 
 ## Before you use this code elsewhere
 

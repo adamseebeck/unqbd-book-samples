@@ -8,7 +8,10 @@ public class MoneyModelBinder : IModelBinder
 
         if (amountValue.FirstValue != null && currencyValue.FirstValue != null)
         {
-            if (decimal.TryParse(amountValue.FirstValue, amountValue.Culture, out var amount))
+            // A number box always sends 12.50, whatever the server's settings
+            if (decimal.TryParse(amountValue.FirstValue,
+                System.Globalization.NumberStyles.Float,
+                System.Globalization.CultureInfo.InvariantCulture, out var amount))
             {
                 try
                 {

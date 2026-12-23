@@ -1,0 +1,15 @@
+@host = http://localhost:5016
+
+POST {{host}}/orders
+Content-Type: application/json
+X-Correlation-ID: demo-1
+
+{ "customerId": "C1", "region": "west" }
+
+###
+
+GET {{host}}/health/ready
+
+###
+
+GET {{host}}/health/live

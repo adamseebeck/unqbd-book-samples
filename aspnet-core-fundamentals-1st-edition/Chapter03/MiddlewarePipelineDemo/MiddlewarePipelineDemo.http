@@ -1,0 +1,14 @@
+@host = https://localhost:7004
+@apiKey = my-local-key
+
+GET {{host}}/health
+
+###
+
+GET {{host}}/api/items/1
+X-API-Key: {{apiKey}}
+
+###
+
+GET {{host}}/api/items/0
+X-API-Key: {{apiKey}}

@@ -1,0 +1,17 @@
+@page
+@inject IAntiforgery Antiforgery
+<meta name="csrf-token" content="@Antiforgery.GetAndStoreTokens(HttpContext).RequestToken" />
+
+<button type="button" id="send">Send order</button>
+<p id="result"></p>
+
+@section Scripts {
+    <script src="~/js/post-form-data.js"></script>
+    <script>
+        document.getElementById('send').addEventListener('click', async () => {
+            const response = await postFormData('/api/orders/secure',
+                { customerEmail: 'reader@example.com', productId: 101, quantity: 2 });
+            document.getElementById('result').textContent = 'Status ' + response.status;
+        });
+    </script>
+}

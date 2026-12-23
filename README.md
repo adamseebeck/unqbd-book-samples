@@ -5,7 +5,9 @@ Example code and activity solutions for the unQbd technical books by Adam Seebec
 | Book | Subtitle |
 | --- | --- |
 | [C# Fundamentals, Ninth Edition](csharp-fundamentals-9th-edition/) | A Beginner’s Guide to C# 15 and .NET 11 with Practical Examples and Exercises |
+| [C# Fundamentals, Eighth Edition](csharp-fundamentals-8th-edition/) | Learn Modern C# 14 and .NET 10 from the Ground Up |
 | [ASP.NET Core Fundamentals, Second Edition](aspnet-core-fundamentals-2nd-edition/) | Building Modern Web Applications with .NET 11 |
+| [ASP.NET Core Fundamentals, First Edition](aspnet-core-fundamentals-1st-edition/) | Building Modern Web Applications with .NET 10 |
 | [Entity Framework Core Fundamentals, Second Edition](efcore-fundamentals-2nd-edition/) | Building Data-Driven Applications with .NET 11 |
 | [Blazor Fundamentals, Third Edition](blazor-fundamentals-3rd-edition/) | Building Modern Web Applications with .NET 11 |
 | [.NET MAUI Fundamentals, Second Edition](maui-fundamentals-2nd-edition/) | Building Cross-Platform Applications with .NET 11 |

@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="ProductCatalog.Core/ProductCatalog.Core.csproj" />
+  <Project Path="ProductCatalog.Web/ProductCatalog.Web.csproj" />
+</Solution>

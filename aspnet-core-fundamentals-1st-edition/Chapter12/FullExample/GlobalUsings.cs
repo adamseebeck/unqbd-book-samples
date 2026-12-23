@@ -1,0 +1,10 @@
+global using System.Text.Json;
+global using System.Threading.RateLimiting;
+global using Microsoft.AspNetCore.Authentication.Cookies;
+global using Microsoft.AspNetCore.OutputCaching;
+global using Microsoft.AspNetCore.RateLimiting;
+global using Microsoft.EntityFrameworkCore;
+global using Microsoft.Extensions.Caching.Distributed;
+global using Polly.CircuitBreaker;
+global using Polly.Retry;
+global using Polly.Timeout;

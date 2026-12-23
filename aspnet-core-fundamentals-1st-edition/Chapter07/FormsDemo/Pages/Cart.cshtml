@@ -1,0 +1,13 @@
+@page
+@model CartModel
+<form method="post">
+    <input name="Quantities[0].Key" value="101" />
+    <input name="Quantities[0].Value" value="2" />
+    <input name="Quantities[1].Key" value="102" />
+    <input name="Quantities[1].Value" value="5" />
+    <button type="submit">Update</button>
+</form>
+@foreach (var item in Model.Quantities)
+{
+    <p>Product @item.Key: @item.Value</p>
+}

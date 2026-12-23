@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="Performance.Benchmarks/Performance.Benchmarks.csproj" />
+  <Project Path="WebApp/WebApp.csproj" />
+</Solution>

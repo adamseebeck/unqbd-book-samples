@@ -1,0 +1,19 @@
+@page
+@model MyApp.Web.Pages.Products.IndexModel
+@{
+    ViewData["Title"] = "Products";
+}
+
+@if (Model.SuccessMessage is not null)
+{
+    <div class="alert alert-success">@Model.SuccessMessage</div>
+}
+
+<ul>
+    @foreach (var product in Model.Products)
+    {
+        <li>
+            <a asp-page="./Edit" asp-route-id="@product.Id">@product.Name</a> - @product.Price
+        </li>
+    }
+</ul>

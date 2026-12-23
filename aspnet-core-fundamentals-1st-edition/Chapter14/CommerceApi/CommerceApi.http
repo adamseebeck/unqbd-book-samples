@@ -1,0 +1,17 @@
+@host = http://localhost:5081
+
+# Create a token with: dotnet user-jwts create
+@token = paste-the-token-here
+
+GET {{host}}/openapi/v2.json
+
+###
+
+GET {{host}}/api/products
+Authorization: Bearer {{token}}
+
+###
+
+GET {{host}}/api/products
+X-API-Version: 2.0
+Authorization: Bearer {{token}}

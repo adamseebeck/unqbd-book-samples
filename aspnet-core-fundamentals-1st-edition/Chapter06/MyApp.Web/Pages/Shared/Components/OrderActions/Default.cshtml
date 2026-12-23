@@ -1,0 +1,24 @@
+@model MyApp.Web.ViewComponents.OrderActionsViewModel
+
+<div class="card">
+    <div class="card-header">Actions</div>
+    <div class="card-body">
+        @if (Model.CanRefund)
+        {
+            <form method="post" asp-page-handler="Refund" id="refund-form">
+                <button type="submit" class="btn btn-warning w-100 mb-2">
+                    Process Refund
+                </button>
+            </form>
+        }
+
+        @if (Model.CanCancel)
+        {
+            <form method="post" asp-page-handler="Cancel">
+                <button type="submit" class="btn btn-danger w-100">
+                    Cancel Order
+                </button>
+            </form>
+        }
+    </div>
+</div>

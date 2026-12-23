@@ -1,0 +1,23 @@
+@host = https://localhost:7003
+
+GET {{host}}/health
+
+###
+
+GET {{host}}/api/products/5
+X-Correlation-ID: my-request-1
+
+###
+
+GET {{host}}/api/products/-1
+
+###
+
+GET {{host}}/api/products/5000
+
+###
+
+POST {{host}}/api/orders
+Content-Type: application/json
+
+{ "customerName": "Sample Customer", "total": 42.50 }

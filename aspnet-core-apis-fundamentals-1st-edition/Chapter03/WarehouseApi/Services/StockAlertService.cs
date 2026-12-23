@@ -8,10 +8,11 @@ public class StockAlertService : IStockAlertService, IDisposable
         _httpClient = httpClient;
     }
 
-    public Task SendAlertAsync(string message)
+    public async Task SendAlertAsync(string message)
     {
         if (_disposed) throw new ObjectDisposedException(nameof(StockAlertService));
-        return _httpClient.PostAsJsonAsync("/alerts", new { Message = message });
+        using var response = await _httpClient.PostAsJsonAsync("/alerts", new { Message = message });
+        response.EnsureSuccessStatusCode();
     }
 
     public void Dispose()

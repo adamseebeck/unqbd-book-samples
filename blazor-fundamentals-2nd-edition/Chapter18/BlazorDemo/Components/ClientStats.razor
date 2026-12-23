@@ -1,3 +1,5 @@
+@implements IAsyncDisposable
+
 <h4>Client Stats</h4>
 
 <button class="btn btn-primary mb-2" @onclick="LoadInfo">Get Client Info</button>
@@ -13,5 +15,11 @@
     {
         module ??= await JS.InvokeAsync<IJSObjectReference>("import", "./js/clientInfo.js");
         info = await module.InvokeAsync<string>("getClientInfo");
+    }
+
+    public async ValueTask DisposeAsync()
+    {
+        try { if (module != null) await module.DisposeAsync(); }
+        catch (JSDisconnectedException) { } // The browser is already gone.
     }
 }

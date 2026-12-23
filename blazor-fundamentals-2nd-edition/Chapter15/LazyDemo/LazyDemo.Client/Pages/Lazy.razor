@@ -15,7 +15,9 @@
 
     private async Task LoadComponent()
     {
-        var assemblies = await loader.LoadAssembliesAsync(new[] { "YourLargeAssembly.dll" });
-        heavyComponent = assemblies.First().GetType("YourLargeAssembly.HeavyComponent");
+        await loader.LoadAssembliesAsync(new[] { "YourLargeAssembly.dll" });
+        heavyComponent = AppDomain.CurrentDomain.GetAssemblies()
+            .First(a => a.GetName().Name == "YourLargeAssembly")
+            .GetType("YourLargeAssembly.HeavyComponent");
     }
 }

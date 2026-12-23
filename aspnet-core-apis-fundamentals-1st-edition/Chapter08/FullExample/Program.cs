@@ -154,24 +154,23 @@ public class ExceptionHandlingMiddleware
                 "Unhandled exception {CorrelationId}",
                 correlationContext.CorrelationId);
 
-            if (!context.Response.HasStarted)
-            {
-                context.Response.StatusCode = 500;
+            if (context.Response.HasStarted) throw;
 
-                var response = new ErrorResponse(
-                    "https://api.warehouse.com/errors/internal-server-error",
-                    "Internal Server Error",
-                    500,
-                    "An unexpected error occurred.",
-                    context.Request.Path,
-                    correlationContext.CorrelationId
-                );
+            context.Response.StatusCode = 500;
 
-                await context.Response.WriteAsJsonAsync(
-                    response,
-                    options: null,
-                    contentType: "application/problem+json");
-            }
+            var response = new ErrorResponse(
+                "https://api.warehouse.com/errors/internal-server-error",
+                "Internal Server Error",
+                500,
+                "An unexpected error occurred.",
+                context.Request.Path,
+                correlationContext.CorrelationId
+            );
+
+            await context.Response.WriteAsJsonAsync(
+                response,
+                options: null,
+                contentType: "application/problem+json");
         }
     }
 }

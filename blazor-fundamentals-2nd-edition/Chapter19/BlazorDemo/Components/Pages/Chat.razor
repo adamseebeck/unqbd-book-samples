@@ -28,41 +28,50 @@
     private string user = "User";
     private string connectionState = "Disconnected";
 
-    protected override async Task OnInitializedAsync()
+    protected override async Task OnAfterRenderAsync(bool firstRender)
     {
+        if (!firstRender) return;
+
         hub = new HubConnectionBuilder()
             .WithUrl(Nav.ToAbsoluteUri("/chathub"))
             .WithAutomaticReconnect()
             .Build();
 
-        hub.On<string, string>("ReceiveMessage", (u, msg) =>
+        hub.On<string, string>("ReceiveMessage", (u, msg) => InvokeAsync(() =>
         {
             messages.Add($"{u}: {msg}");
             if (messages.Count > 10)
                 messages.RemoveAt(0);
-            InvokeAsync(StateHasChanged);
-        });
+            StateHasChanged();
+        }));
 
         hub.Reconnecting += _ => { SetState("Reconnecting"); return Task.CompletedTask; };
         hub.Reconnected  += _ => { SetState("Connected"); return Task.CompletedTask; };
         hub.Closed       += _ => { SetState("Disconnected"); return Task.CompletedTask; };
 
-        await hub.StartAsync();
-        SetState("Connected");
+        try
+        {
+            await hub.StartAsync();
+            SetState("Connected");
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine($"Chat is not connected: {ex.Message}");
+        }
     }
 
     private async Task Send()
     {
-        if (hub is null || string.IsNullOrWhiteSpace(message)) return;
+        if (hub?.State != HubConnectionState.Connected || string.IsNullOrWhiteSpace(message)) return;
         await hub.SendAsync("SendMessage", user, message);
         message = string.Empty;
     }
 
-    private void SetState(string s)
+    private void SetState(string s) => InvokeAsync(() =>
     {
         connectionState = s;
-        InvokeAsync(StateHasChanged);
-    }
+        StateHasChanged();
+    });
 
     public async ValueTask DisposeAsync()
     {

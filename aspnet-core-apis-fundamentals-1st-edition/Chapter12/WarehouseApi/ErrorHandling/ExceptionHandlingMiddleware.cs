@@ -27,18 +27,15 @@ public class ExceptionHandlingMiddleware
         }
         catch (Exception ex) when (ex is not BadHttpRequestException)
         {
+            // Too late for an error response, so let the server end the connection
+            if (context.Response.HasStarted) throw;
+
             await HandleExceptionAsync(context, ex);
         }
     }
 
     private async Task HandleExceptionAsync(HttpContext context, Exception exception)
     {
-        if (context.Response.HasStarted)
-        {
-            _logger.LogWarning("Response has already started; cannot write error response for {Path}", context.Request.Path);
-            return;
-        }
-
         var correlationId = context.Items["CorrelationId"]?.ToString() ?? Guid.NewGuid().ToString();
 
         _logger.LogError(

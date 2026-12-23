@@ -12,11 +12,16 @@ public class FavoritesService
         get { lock (gate) { return names.ToList(); } }
     }
 
+    public event Action? Changed;
+
     public void Add(string name)
     {
         lock (gate)
         {
-            if (!names.Contains(name)) names.Add(name);
+            if (names.Contains(name)) return;
+            names.Add(name);
         }
+
+        Changed?.Invoke();
     }
 }

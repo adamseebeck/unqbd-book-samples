@@ -102,6 +102,9 @@ public static class StockEndpoints
             IInventoryService service,
             CancellationToken ct) =>
         {
+            if (request.Reserved < 0 || request.OnHand < request.Reserved || request.ReorderThreshold < 0)
+                return Results.BadRequest(new { Error = "Quantities must not be negative, and OnHand must cover Reserved" });
+
             var updated = await service.UpdateStockAsync(
                 warehouseCode, productSku,
                 request.OnHand, request.Reserved, request.ReorderThreshold, ct);

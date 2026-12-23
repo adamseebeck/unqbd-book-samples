@@ -28,6 +28,8 @@ public class ExceptionHandlingMiddleware
                 "Unhandled exception occurred processing request {CorrelationId}",
                 correlationContext.CorrelationId);
 
+            if (context.Response.HasStarted) throw;
+
             await HandleExceptionAsync(context, correlationContext.CorrelationId);
         }
     }
@@ -36,11 +38,6 @@ public class ExceptionHandlingMiddleware
         HttpContext context,
         string correlationId)
     {
-        if (context.Response.HasStarted)
-        {
-            return Task.CompletedTask;
-        }
-
         context.Response.StatusCode = (int)HttpStatusCode.InternalServerError;
 
         var response = new ErrorResponse(

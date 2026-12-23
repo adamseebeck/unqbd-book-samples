@@ -1,6 +1,7 @@
 @page "/time"
 @rendermode InteractiveServer
 @inject IJSRuntime JS
+@implements IAsyncDisposable
 
 <h1>Current Time</h1>
 <p>@currentTime</p>
@@ -14,5 +15,11 @@
     {
         module ??= await JS.InvokeAsync<IJSObjectReference>("import", "./js/time.js");
         currentTime = await module.InvokeAsync<string>("getCurrentTime");
+    }
+
+    public async ValueTask DisposeAsync()
+    {
+        try { if (module != null) await module.DisposeAsync(); }
+        catch (JSDisconnectedException) { } // The browser is already gone.
     }
 }

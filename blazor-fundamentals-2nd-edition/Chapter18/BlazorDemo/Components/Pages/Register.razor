@@ -4,7 +4,8 @@
 
 <h3>User Registration</h3>
 
-<EditForm Model="@registerModel" FormName="registerForm" OnValidSubmit="HandleValidSubmit">
+<EditForm Model="@registerModel" FormName="registerForm" OnValidSubmit="HandleValidSubmit"
+          OnInvalidSubmit="() => registeredName = null">
     <DataAnnotationsValidator />
     <ValidationSummary />
 
@@ -29,20 +30,20 @@
     <button type="submit" class="btn btn-success">Register</button>
 </EditForm>
 
-@if (isSubmitted)
+@if (registeredName != null)
 {
     <div class="alert alert-success mt-3">
-        Welcome, @registerModel.Name! Your account has been created.
+        Welcome, @registeredName! Your account has been created.
     </div>
 }
 
 @code {
     private RegisterModel registerModel = new();
-    private bool isSubmitted = false;
+    private string? registeredName;
 
     private void HandleValidSubmit()
     {
-        isSubmitted = true;
+        registeredName = registerModel.Name;
         Console.WriteLine($"Registered: {registerModel.Name}, {registerModel.Email}");
     }
 

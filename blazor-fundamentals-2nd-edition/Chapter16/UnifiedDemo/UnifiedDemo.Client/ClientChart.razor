@@ -10,7 +10,7 @@
     {
         if (firstRender)
         {
-            var module = await JS.InvokeAsync<IJSObjectReference>("import", "./js/clientChart.js");
+            await using var module = await JS.InvokeAsync<IJSObjectReference>("import", "./js/clientChart.js");
             await module.InvokeVoidAsync("draw", canvas, new[] { 40, 80, 60, 110, 90 });
         }
     }

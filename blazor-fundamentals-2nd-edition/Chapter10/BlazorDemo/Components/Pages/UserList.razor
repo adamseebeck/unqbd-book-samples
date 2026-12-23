@@ -1,9 +1,14 @@
 @page "/users"
+@attribute [StreamRendering]
 @inject HttpClient Http
 
 <h3>User List</h3>
 
-@if (users == null)
+@if (errorMessage != null)
+{
+    <p class="text-danger">@errorMessage</p>
+}
+else if (users == null)
 {
     <p>Loading users...</p>
 }
@@ -23,6 +28,7 @@ else
 
 @code {
     private User[]? users;
+    private string? errorMessage;
 
     protected override async Task OnInitializedAsync()
     {
@@ -34,7 +40,7 @@ else
         catch (Exception ex)
         {
             Console.WriteLine($"Error fetching users: {ex.Message}");
-            users = [];
+            errorMessage = "Unable to load users.";
         }
     }
 

@@ -48,7 +48,11 @@ if (app.Environment.IsDevelopment() && app.Configuration["AdminEmail"] is { Leng
     var users = scope.ServiceProvider.GetRequiredService<UserManager<ApplicationUser>>();
     var roles = scope.ServiceProvider.GetRequiredService<RoleManager<IdentityRole>>();
 
-    if (await users.FindByEmailAsync(adminEmail) is { EmailConfirmed: true } admin)
+    var database = scope.ServiceProvider.GetRequiredService<ApplicationDbContext>().Database;
+
+    // Before the first Apply Migrations there are no tables yet, so there is no account to look for.
+    if (!(await database.GetPendingMigrationsAsync()).Any()
+        && await users.FindByEmailAsync(adminEmail) is { EmailConfirmed: true } admin)
     {
         if (!await roles.RoleExistsAsync("Admin"))
         {

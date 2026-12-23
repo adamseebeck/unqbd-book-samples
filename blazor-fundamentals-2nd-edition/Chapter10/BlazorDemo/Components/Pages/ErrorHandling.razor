@@ -22,7 +22,8 @@
         }
         catch (Exception ex)
         {
-            errorMessage = $"Error: {ex.Message}";
+            Console.WriteLine($"Error loading users: {ex.Message}");
+            errorMessage = "Unable to load users.";
         }
     }
 }
@@ -30,4 +31,8 @@
 @if (!string.IsNullOrEmpty(errorMessage))
 {
     <p class="text-danger">@errorMessage</p>
+}
+else if (users != null)
+{
+    <p>Loaded @users.Length users.</p>
 }

@@ -38,6 +38,8 @@
 
     protected override bool ShouldRender() => shouldUpdate;
 
+    protected override void OnAfterRender(bool firstRender) => shouldUpdate = false;
+
     private void UpdateProducts()
     {
         products[0].Name = "Product 1 (updated)";

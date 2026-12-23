@@ -4,20 +4,20 @@
 
 <h3>Today's Weather</h3>
 
-<p>The forecast is: <strong>@forecast</strong></p>
+<p>The forecast is: <strong>@Forecast</strong></p>
 
 <button class="btn btn-primary" @onclick="GetNewForecast">Get New Forecast</button>
 
 @code {
-    private string forecast = string.Empty;
+    [PersistentState] public string? Forecast { get; set; }
 
     protected override void OnInitialized()
     {
-        forecast = WeatherService.GetForecast();
+        Forecast ??= WeatherService.GetForecast();
     }
 
     private void GetNewForecast()
     {
-        forecast = WeatherService.GetForecast();
+        Forecast = WeatherService.GetForecast();
     }
 }

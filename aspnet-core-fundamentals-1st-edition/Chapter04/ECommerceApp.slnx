@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="ECommerceApp.Core/ECommerceApp.Core.csproj" />
+  <Project Path="ECommerceApp.Infrastructure/ECommerceApp.Infrastructure.csproj" />
+  <Project Path="ECommerceApp.Web/ECommerceApp.Web.csproj" />
+</Solution>

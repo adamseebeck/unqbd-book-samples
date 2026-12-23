@@ -1,0 +1,14 @@
+@page
+@model MyApp.Web.Pages.Products.StreamingModel
+@{
+    Layout = null;
+}
+
+<ul>
+    @await FlushAsync()
+    @await foreach (var product in Model.Products)
+    {
+        <li>@product.Name - @product.Price</li>
+        await FlushAsync();
+    }
+</ul>

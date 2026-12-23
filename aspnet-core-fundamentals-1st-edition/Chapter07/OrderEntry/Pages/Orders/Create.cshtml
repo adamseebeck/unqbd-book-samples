@@ -1,0 +1,114 @@
+@page
+@model CreateModel
+@{
+    ViewData["Title"] = "Create Order";
+}
+
+<h2>Create Order</h2>
+
+<form method="post" enctype="multipart/form-data" id="orderForm">
+    @Html.AntiForgeryToken()
+
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+    <div class="form-group">
+        <label asp-for="OrderForm.CustomerEmail"></label>
+        <input asp-for="OrderForm.CustomerEmail" class="form-control" />
+        <span asp-validation-for="OrderForm.CustomerEmail" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="OrderForm.DeliveryDate"></label>
+        <input asp-for="OrderForm.DeliveryDate" class="form-control" type="datetime-local" />
+        <span asp-validation-for="OrderForm.DeliveryDate" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="PurchaseOrderFile"></label>
+        <input asp-for="PurchaseOrderFile" class="form-control" type="file" accept=".pdf,.docx" />
+        <span asp-validation-for="PurchaseOrderFile" class="text-danger"></span>
+    </div>
+
+    <h4>Line Items</h4>
+    <table class="table" id="lineItemsTable">
+        <thead>
+            <tr>
+                <th>Product ID</th>
+                <th>Quantity</th>
+                <th>Unit Price</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            @for (int i = 0; i < Model.OrderForm.LineItems.Count; i++)
+            {
+                <tr>
+                    <td>
+                        <input asp-for="OrderForm.LineItems[i].ProductId" class="form-control" />
+                        <span asp-validation-for="OrderForm.LineItems[i].ProductId" class="text-danger"></span>
+                    </td>
+                    <td>
+                        <input asp-for="OrderForm.LineItems[i].Quantity" class="form-control" />
+                        <span asp-validation-for="OrderForm.LineItems[i].Quantity" class="text-danger"></span>
+                    </td>
+                    <td>
+                        <div class="input-group">
+                            <input asp-for="OrderForm.LineItems[i].UnitPrice.Amount" class="form-control" placeholder="Amount" />
+                            <select asp-for="OrderForm.LineItems[i].UnitPrice.Currency" class="form-control">
+                                <option value="USD">USD</option>
+                                <option value="EUR">EUR</option>
+                                <option value="GBP">GBP</option>
+                            </select>
+                        </div>
+                        <span asp-validation-for="OrderForm.LineItems[i].UnitPrice.Amount" class="text-danger"></span>
+                        <span asp-validation-for="OrderForm.LineItems[i].UnitPrice" class="text-danger"></span>
+                    </td>
+                    <td>
+                        <button type="button" class="btn btn-danger" onclick="removeRow(this)">Remove</button>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+    <span asp-validation-for="OrderForm.LineItems" class="text-danger"></span>
+
+    <button type="button" class="btn btn-secondary" onclick="addRow()">Add Line Item</button>
+    <button type="submit" class="btn btn-primary">Create Order</button>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script src="~/js/validation-adapters.js"></script>
+    <script>
+        function addRow() {
+            var table = document.getElementById('lineItemsTable').getElementsByTagName('tbody')[0];
+            var rowCount = table.rows.length;
+            var row = table.insertRow();
+
+            // Clone the first row's HTML and update indices
+            var newRowHtml = table.rows[0].innerHTML.replace(/\[0\]/g, '[' + rowCount + ']');
+            row.innerHTML = newRowHtml;
+
+            // Clear values
+            row.querySelectorAll('input').forEach(input => input.value = '');
+        }
+
+        function removeRow(btn) {
+            var row = btn.closest('tr');
+            // Keep one row: addRow copies it
+            if (row.parentElement.rows.length === 1) return;
+            row.remove();
+            // Reindex remaining rows
+            var rows = document.querySelectorAll('#lineItemsTable tbody tr');
+            rows.forEach((row, index) => {
+                row.querySelectorAll('input, select').forEach(input => {
+                    input.name = input.name.replace(/\[\d+\]/, '[' + index + ']');
+                    input.id = input.id.replace(/_\d+_/, '_' + index + '_');
+                });
+                row.querySelectorAll('[data-valmsg-for]').forEach(span => {
+                    span.dataset.valmsgFor = span.dataset.valmsgFor.replace(/\[\d+\]/, '[' + index + ']');
+                });
+            });
+        }
+    </script>
+}

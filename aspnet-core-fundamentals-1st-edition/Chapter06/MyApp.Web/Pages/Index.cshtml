@@ -1,0 +1,15 @@
+@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Home page";
+}
+
+<h1>Welcome</h1>
+
+<a asp-area="Admin" asp-page="/Users/Index">Manage Users</a>
+
+@await Component.InvokeAsync("ShoppingCart", new { userId = User.Identity?.Name })
+<vc:shopping-cart user-id="@User.Identity?.Name"></vc:shopping-cart>
+<a asp-page="/Products/Streaming">Streaming list</a>
+<a asp-page="/Orders/Details" asp-route-id="1">Order 1</a>
+<a asp-page="/Orders/Details" asp-route-id="2">Order 2</a>

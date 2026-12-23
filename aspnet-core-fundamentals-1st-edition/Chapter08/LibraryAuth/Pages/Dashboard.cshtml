@@ -1,0 +1,6 @@
+@page
+@model DashboardModel
+<p>Signed in as @User.Identity?.Name, tenant @User.FindFirstValue("tenant_id")</p>
+<form method="post" asp-page="/Account/Login" asp-page-handler="Logout">
+    <button type="submit">Log out</button>
+</form>

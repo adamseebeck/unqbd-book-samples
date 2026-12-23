@@ -1,0 +1,9 @@
+@host = http://localhost:5083
+
+GET {{host}}/api/products
+X-API-Version: 2.0
+
+###
+
+GET {{host}}/api/orders?includeDetails=true
+X-API-Version: 2.0

@@ -1,0 +1,19 @@
+@host = http://localhost:5017
+
+POST {{host}}/api/ingestion/batch
+Content-Type: text/csv
+
+1,Notebook,4.50
+2,Pen,1.25
+
+###
+
+POST {{host}}/api/upload/stream
+Content-Type: application/octet-stream
+
+Any text or file content
+
+###
+
+GET {{host}}/weatherforecast
+Accept-Encoding: br

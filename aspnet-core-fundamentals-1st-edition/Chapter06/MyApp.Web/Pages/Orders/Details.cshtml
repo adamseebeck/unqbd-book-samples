@@ -1,0 +1,73 @@
+@page "{id:int}"
+@model MyApp.Web.Pages.Orders.DetailsModel
+@{
+    ViewData["Title"] = $"Order #{Model.Id}";
+}
+
+<div class="container">
+    <h1>Order #@Model.Id</h1>
+
+    @if (Model.StatusMessage is not null)
+    {
+        <div class="alert alert-success">@Model.StatusMessage</div>
+    }
+
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+    <div class="row">
+        <div class="col-md-8">
+            <div class="card">
+                <div class="card-header">
+                    Order Details
+                </div>
+                <div class="card-body">
+                    <dl class="row">
+                        <dt class="col-sm-3">Customer</dt>
+                        <dd class="col-sm-9">@Model.Order.CustomerName</dd>
+
+                        <dt class="col-sm-3">Status</dt>
+                        <dd class="col-sm-9">@Model.Order.Status</dd>
+
+                        <dt class="col-sm-3">Total</dt>
+                        <dd class="col-sm-9">@Model.Order.Total.ToString("C")</dd>
+                    </dl>
+
+                    <h5>Items</h5>
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>Product</th>
+                                <th>Quantity</th>
+                                <th>Price</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var item in Model.Order.Items)
+                            {
+                                <tr>
+                                    <td>@item.ProductName</td>
+                                    <td>@item.Quantity</td>
+                                    <td>@item.UnitPrice.ToString("C")</td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            @await Component.InvokeAsync("OrderActions", new { orderId = Model.Id, status = Model.Order.Status })
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        document.getElementById('refund-form')?.addEventListener('submit', function(e) {
+            if (!confirm('Process refund?')) {
+                e.preventDefault();
+            }
+        });
+    </script>
+}

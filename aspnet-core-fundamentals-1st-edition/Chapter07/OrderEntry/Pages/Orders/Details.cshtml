@@ -1,0 +1,15 @@
+@page "{id:guid}"
+@inject IOrderRepository Repository
+@{
+    var order = await Repository.GetByIdAsync(Guid.Parse((string)RouteData.Values["id"]!));
+}
+
+@if (order is null)
+{
+    <p>Order not found.</p>
+}
+else
+{
+    <p class="text-success">@TempData["SuccessMessage"]</p>
+    <p>@order.CustomerEmail, total @order.TotalAmount</p>
+}

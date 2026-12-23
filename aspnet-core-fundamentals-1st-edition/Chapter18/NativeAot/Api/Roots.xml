@@ -1,0 +1,5 @@
+<linker>
+    <assembly fullname="Api">
+        <type fullname="Api.Models.Product" preserve="all" />
+    </assembly>
+</linker>

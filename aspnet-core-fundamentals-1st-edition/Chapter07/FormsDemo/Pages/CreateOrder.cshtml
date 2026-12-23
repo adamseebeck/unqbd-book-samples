@@ -1,0 +1,9 @@
+@page
+@model CreateOrderModel
+<form method="post">
+    <input type="hidden" name="Order.LineItems[0].ProductId" value="101" />
+    <input type="number" name="Order.LineItems[0].Quantity" value="2" />
+    <input type="date" name="Order.OrderDate" />
+    <input type="date" name="Order.DeliveryDate" />
+    <button type="submit">Create Order</button>
+</form>

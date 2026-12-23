@@ -1,0 +1,15 @@
+@host = http://localhost:5082
+
+POST {{host}}/api/orders
+Content-Type: application/json
+
+{ "customerName": "Ada", "items": [{ "productId": "3f2504e0-4f89-41d3-9a0c-0305e82c3301", "quantity": 2 }] }
+
+###
+
+GET {{host}}/api/orders?pageNumber=1&pageSize=10&sortBy=customerName
+
+###
+
+GET {{host}}/api/orders/export
+Accept: text/csv

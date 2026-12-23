@@ -1,0 +1,3 @@
+@AdventureWorks.Web_HostAddress = http://localhost:5091
+
+GET {{AdventureWorks.Web_HostAddress}}/api/health

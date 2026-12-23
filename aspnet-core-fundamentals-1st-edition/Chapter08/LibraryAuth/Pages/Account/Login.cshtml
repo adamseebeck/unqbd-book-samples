@@ -1,0 +1,9 @@
+@page
+@model LoginModel
+<form method="post">
+    <div asp-validation-summary="All" class="text-danger"></div>
+    <label asp-for="Input.Email"></label> <input asp-for="Input.Email" />
+    <label asp-for="Input.Password"></label> <input asp-for="Input.Password" />
+    <label asp-for="Input.RememberMe"></label> <input asp-for="Input.RememberMe" />
+    <button type="submit">Log in</button>
+</form>

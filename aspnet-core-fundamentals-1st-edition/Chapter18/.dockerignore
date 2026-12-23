@@ -1,0 +1,10 @@
+**/.env
+**/.git
+**/.github
+**/.vs
+**/bin
+**/obj
+**/TestResults
+NativeAot
+docker-compose.yml
+README.md

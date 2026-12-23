@@ -24,4 +24,4 @@ The .NET 10 SDK, or Visual Studio 2026 (version 18.0 or later) with the ASP.NET 
 | POST /api/warehouses/1/adjustments | 200 | 200 | 403 |
 | POST /api/orders | 403 | 201 | 201 |
 
-A client can read only the orders it created. The tokens work only in the Development environment on your own computer. For real use, set Jwt:Authority in appsettings.json to your identity provider.
+A client can read only the orders it created. Each request can take a few seconds, because the app first looks for the example Authority. The tokens work only in the Development environment on your own computer. For real use, set Jwt:Authority in appsettings.json to your identity provider.

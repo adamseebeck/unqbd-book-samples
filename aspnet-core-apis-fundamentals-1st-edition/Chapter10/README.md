@@ -26,6 +26,15 @@ Good first requests:
 - POST /api/orders?warehouseCode=MAIN (201, and the stock is reserved)
 - PUT /api/orders/{orderId}/status?newStatus=Allocated with the id of that order (204)
 
+What differs from Chapter 9:
+
+- POST /api/orders?warehouseCode=MAIN reserves the stock in that warehouse at once. Without a warehouse code, nothing is reserved.
+- PUT /api/orders/{orderId}/status?newStatus=Allocated replaces the allocate, fulfill, and cancel routes.
+- An adjustment needs an existing stock item and returns 204 No Content. Its reorderThreshold is ignored.
+- The stock list is gone. Chapter 11 brings it back with paging.
+- A deactivated product is still returned, with isActive set to false, and the product search looks only at the name.
+- A rejected order always returns 409 Conflict.
+
 To delete the database and start again with a new one, run this command in the WarehouseApi folder. It needs the EF Core tool (dotnet tool install --global dotnet-ef --version 10.0.*).
 
     dotnet ef database drop

@@ -22,7 +22,7 @@ public class ExternalShipmentService : IExternalShipmentService
         // The same key on every attempt tells the provider that this is one shipment
         request.Headers.Add("Idempotency-Key", orderId.ToString());
 
-        var response = await _httpClient.SendAsync(request, cancellationToken);
+        using var response = await _httpClient.SendAsync(request, cancellationToken);
 
         response.EnsureSuccessStatusCode();
 

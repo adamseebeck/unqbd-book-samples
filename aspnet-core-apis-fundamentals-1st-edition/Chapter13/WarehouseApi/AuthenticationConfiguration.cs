@@ -22,7 +22,7 @@ public class WarehouseClaimsTransformation : IClaimsTransformation
         }
 
         // Add "groups" only if you control who can create groups in your identity provider
-        var externalRoleClaims = principal.FindAll("roles");
+        var externalRoleClaims = principal.FindAll("roles").ToList();
 
         foreach (var claim in externalRoleClaims)
         {

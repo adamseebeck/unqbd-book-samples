@@ -31,6 +31,7 @@ jobs:
     runs-on: ubuntu-latest
     if: github.ref == 'refs/heads/main'
     environment: production
+    concurrency: production # one deployment at a time
 
     steps:
       - uses: actions/checkout@v7

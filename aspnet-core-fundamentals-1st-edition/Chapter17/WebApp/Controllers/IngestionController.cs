@@ -49,11 +49,8 @@ public class IngestionController : ControllerBase
 
             // Flush a character cut off at the end of the stream
             int finalChars = decoder.GetChars(byteBuffer, 0, 0, charBuffer, 0, flush: true);
-            ProcessBuffer(
-                charBuffer.AsSpan(0, finalChars),
-                partialLineBuffer,
-                ref partialLineLength,
-                stringBuilder);
+            ProcessBuffer(charBuffer.AsSpan(0, finalChars),
+                partialLineBuffer, ref partialLineLength, stringBuilder);
 
             // Process any remaining partial line
             if (partialLineLength > 0)
@@ -91,9 +88,7 @@ public class IngestionController : ControllerBase
                     // Combine previous partial line with current segment
                     if (partialLineLength + lineSegment.Length > partialLineBuffer.Length)
                     {
-                        throw new BadHttpRequestException(
-                            "Line exceeds maximum length",
-                            StatusCodes.Status413PayloadTooLarge);
+                        throw new BadHttpRequestException("Line exceeds maximum length", 413);
                     }
 
                     lineSegment.CopyTo(partialLineBuffer.AsSpan(partialLineLength));
@@ -117,9 +112,7 @@ public class IngestionController : ControllerBase
             var remaining = data.Slice(lineStart);
             if (partialLineLength + remaining.Length > partialLineBuffer.Length)
             {
-                throw new BadHttpRequestException(
-                    "Line exceeds maximum length",
-                    StatusCodes.Status413PayloadTooLarge);
+                throw new BadHttpRequestException("Line exceeds maximum length", 413);
             }
             remaining.CopyTo(partialLineBuffer.AsSpan(partialLineLength));
             partialLineLength += remaining.Length;

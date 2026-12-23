@@ -1,5 +1,3 @@
-using System.Diagnostics;
-
 public class LoggingOrderServiceDecorator : IOrderService
 {
     private readonly IOrderService _inner;

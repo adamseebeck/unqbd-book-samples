@@ -47,13 +47,11 @@ app.UseWhen(
 app.UseMiddleware<CorrelationIdMiddleware>();
 app.UseMiddleware<RequestTimingMiddleware>();
 
-// Exception handling wraps everything below.
-// A malformed request is a client error, so it keeps status 400.
+// Wraps everything below. A malformed request keeps its status 400.
 app.UseExceptionHandler(new ExceptionHandlerOptions
 {
-    StatusCodeSelector = ex => ex is BadHttpRequestException error
-        ? error.StatusCode
-        : StatusCodes.Status500InternalServerError
+    StatusCodeSelector = ex =>
+        ex is BadHttpRequestException error ? error.StatusCode : 500
 });
 app.UseStatusCodePages();
 
@@ -94,15 +92,6 @@ app.MapPost("/api/orders", async (OrderRequest request, ILogger<Program> logger)
 app.Run();
 
 // Supporting types
-public class HealthCheckMiddleware : IMiddleware
-{
-    public async Task InvokeAsync(HttpContext context, RequestDelegate next)
-    {
-        // Does not call next, so the rest of the pipeline is skipped
-        await context.Response.WriteAsync("Healthy");
-    }
-}
-
 public class CorrelationIdMiddleware : IMiddleware
 {
     private readonly ILogger<CorrelationIdMiddleware> _logger;
@@ -118,8 +107,6 @@ public class CorrelationIdMiddleware : IMiddleware
             ?? Guid.NewGuid().ToString();
 
         context.Items["CorrelationId"] = correlationId;
-
-        // The exception handler clears headers, so set this one last
         context.Response.OnStarting(() =>
         {
             context.Response.Headers["X-Correlation-ID"] = correlationId;
@@ -209,7 +196,6 @@ public class DomainExceptionMiddleware : IMiddleware
     {
         context.Response.StatusCode = statusCode;
 
-        // WriteAsync throws if the client accepts only XML, for example
         await _problemDetailsService.TryWriteAsync(new ProblemDetailsContext
         {
             HttpContext = context,

@@ -14,8 +14,7 @@ public class MoneyModelBinder : IModelBinder
 
         if (amountResult != ValueProviderResult.None && currencyResult != ValueProviderResult.None)
         {
-            // Forms use the server's number format, query strings always 12.50.
-            // Float allows no thousands separator, so 12,50 never becomes 1250.
+            // Float allows no thousands separator: 12,50 is never 1250
             if (decimal.TryParse(amountResult.FirstValue,
                     System.Globalization.NumberStyles.Float,
                     amountResult.Culture, out var amount) &&

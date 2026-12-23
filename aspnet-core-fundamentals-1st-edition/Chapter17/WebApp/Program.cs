@@ -17,10 +17,7 @@ builder.WebHost.ConfigureKestrel(options =>
     options.Limits.Http2.InitialConnectionWindowSize = 1024 * 1024; // 1 MB
     options.Limits.Http2.InitialStreamWindowSize = 1024 * 1024; // 1 MB
 
-    // Close connections that send the body too slowly. The default
-    // is stricter: 240 bytes a second after 5 seconds. For slowloris
-    // attacks, which send the headers slowly, the limit is
-    // RequestHeadersTimeout above.
+    // Close connections sending the body below this rate (default: 240)
     options.Limits.MinRequestBodyDataRate = new MinDataRate(
         bytesPerSecond: 100,
         gracePeriod: TimeSpan.FromSeconds(10));
@@ -69,8 +66,7 @@ builder.Services.Configure<GzipCompressionProviderOptions>(options =>
 builder.Services.AddSingleton<ObjectPoolProvider, DefaultObjectPoolProvider>();
 builder.Services.AddSingleton(sp =>
     sp.GetRequiredService<ObjectPoolProvider>().CreateStringBuilderPool(
-        initialCapacity: 1024,
-        maximumRetainedCapacity: 4096));
+        initialCapacity: 1024, maximumRetainedCapacity: 4096));
 
 var app = builder.Build();
 

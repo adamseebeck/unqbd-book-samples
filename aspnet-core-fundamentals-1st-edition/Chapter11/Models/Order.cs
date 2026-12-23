@@ -62,16 +62,9 @@ public class OrderItem
     }
 }
 
-public class Product
-{
-    public Guid Id { get; set; }
-    public string Name { get; set; } = string.Empty;
-    public decimal Price { get; set; }
-}
-
 public enum OrderStatus { Pending, Processing, Shipped, Cancelled }
 
-// The caller sends no name or price: the service reads both from the Products table
+// The service reads the name and price from the Products table
 public record OrderItemDto(Guid ProductId, int Quantity);
 public record OrderResult(Guid OrderId, DateTime CreatedAt);
 public record CreateOrderRequest(Guid CustomerId, List<OrderItemDto> Items);

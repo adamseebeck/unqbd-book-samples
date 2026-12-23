@@ -34,7 +34,7 @@ public class OrdersController : ControllerBase
             return NotFound();
         }
 
-        // Compare with the version the user was looking at, not the one just loaded
+        // Compare with the version the user saw, not the one just loaded
         _context.Entry(order).Property(o => o.RowVersion).OriginalValue = request.RowVersion;
 
         order.UpdateDetails(request.OrderNumber, request.Notes);

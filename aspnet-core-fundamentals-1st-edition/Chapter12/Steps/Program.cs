@@ -115,7 +115,7 @@ builder.Services.Configure<BrotliCompressionProviderOptions>(options =>
 });
 
 // Step 5: resilience
-// By default Polly reacts only to exceptions, so say which responses count as failures
+// Polly reacts only to exceptions unless you also name failed responses
 var shouldHandle = new PredicateBuilder<HttpResponseMessage>()
     .Handle<HttpRequestException>()
     .Handle<TimeoutRejectedException>()
@@ -162,7 +162,7 @@ builder.Services.AddResiliencePipeline<string, HttpResponseMessage>("external-ap
         .AddTimeout(timeoutStrategy);
 });
 
-// For payments: no retry, because a payment that timed out may still have been taken
+// For payments: no retry, as a timed-out payment may have gone through
 builder.Services.AddResiliencePipeline<string, HttpResponseMessage>("payment-api", builder =>
 {
     builder

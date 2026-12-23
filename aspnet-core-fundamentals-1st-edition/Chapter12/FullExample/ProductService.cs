@@ -1,12 +1,3 @@
-using System.Text.Json;
-using Microsoft.Extensions.Caching.Distributed;
-
-public interface IProductService
-{
-    Task<Product?> GetByIdAsync(int id, CancellationToken ct = default);
-    Task<Product> CreateAsync(Product product, CancellationToken ct = default);
-}
-
 public class ProductService : IProductService
 {
     private readonly IProductRepository _repository;
@@ -49,11 +40,7 @@ public class ProductService : IProductService
         var inventory = await _inventory.GetStockAsync(id, ct);
         product.StockQuantity = inventory?.Quantity ?? 0;
 
-        // Do not cache a product whose stock level is unknown
-        if (inventory is null)
-        {
-            return product;
-        }
+        if (inventory is null) return product; // Unknown stock: not cached
 
         await _cache.SetStringAsync(
             cacheKey,
@@ -76,10 +63,7 @@ public class ProductService : IProductService
             throw new ArgumentException("Product name is required");
         }
 
-        if (product.Price < 0)
-        {
-            throw new ArgumentException("Price cannot be negative");
-        }
+        if (product.Price < 0) throw new ArgumentException("Price cannot be negative");
 
         product.Id = 0; // The database assigns the ID
 

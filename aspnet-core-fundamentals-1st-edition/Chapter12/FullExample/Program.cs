@@ -1,15 +1,7 @@
 using System.IO.Compression;
 using System.Security.Claims;
-using System.Threading.RateLimiting;
-using Microsoft.AspNetCore.Authentication.Cookies;
-using Microsoft.AspNetCore.OutputCaching;
-using Microsoft.AspNetCore.RateLimiting;
 using Microsoft.AspNetCore.ResponseCompression;
-using Microsoft.EntityFrameworkCore;
 using Polly;
-using Polly.CircuitBreaker;
-using Polly.Retry;
-using Polly.Timeout;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -72,7 +64,7 @@ builder.Services.Configure<BrotliCompressionProviderOptions>(options =>
     options.Level = CompressionLevel.Optimal;
 });
 
-// By default Polly reacts only to exceptions, so say which responses count as failures
+// Polly reacts only to exceptions unless you also name failed responses
 var shouldHandle = new PredicateBuilder<HttpResponseMessage>()
     .Handle<HttpRequestException>()
     .Handle<TimeoutRejectedException>()
@@ -118,7 +110,7 @@ var app = builder.Build();
 // Configure middleware pipeline
 app.UseResponseCompression();
 app.UseAuthentication();
-app.UseRateLimiter(); // After authentication, so the limit can use the user ID
+app.UseRateLimiter(); // After authentication, to limit by user ID
 app.UseAuthorization();
 app.UseOutputCache();
 
@@ -143,7 +135,7 @@ app.MapGet("/api/products/{id:int}", async (
     return product is null ? Results.NotFound() : Results.Ok(product);
 })
 .RequireRateLimiting("authenticated-user")
-.CacheOutput(policy => policy.Expire(TimeSpan.FromSeconds(30)).Tag("products")); // Short, so an unknown stock level (shown as 0) does not stay long
+.CacheOutput(policy => policy.Expire(TimeSpan.FromSeconds(30)).Tag("products")); // Short, because the stock level can be unknown
 
 app.MapPost("/api/products", async (
     Product product,

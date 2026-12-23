@@ -23,12 +23,3 @@ public class OrderConfiguration : IEntityTypeConfiguration<Order>
             .IsRowVersion();
     }
 }
-
-public class InventoryItemConfiguration : IEntityTypeConfiguration<InventoryItem>
-{
-    public void Configure(EntityTypeBuilder<InventoryItem> builder)
-    {
-        builder.Property(i => i.RowVersion)
-            .IsRowVersion();
-    }
-}

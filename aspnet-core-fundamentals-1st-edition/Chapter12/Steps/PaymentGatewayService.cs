@@ -22,13 +22,9 @@ public class PaymentGatewayService
             async token =>
             {
                 using var message = new HttpRequestMessage(
-                    HttpMethod.Post, "/api/payments")
-                {
-                    Content = JsonContent.Create(request)
-                };
-                // One key per order, so the provider takes only
-                // one payment. Use the header name that your
-                // provider documents.
+                    HttpMethod.Post, "/api/payments");
+                message.Content = JsonContent.Create(request);
+                // One key per order, so the provider charges once
                 message.Headers.Add("Idempotency-Key", request.OrderNumber);
                 return await _httpClient.SendAsync(message, token);
             },

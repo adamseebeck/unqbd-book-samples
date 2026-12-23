@@ -1,3 +1,5 @@
+using System.ComponentModel.DataAnnotations;
+
 namespace AdventureWorks.Core.Entities;
 
 public class InventoryItem
@@ -6,6 +8,8 @@ public class InventoryItem
     public Guid ProductId { get; set; }
     public Product Product { get; set; } = null!;
     public int Quantity { get; set; }
+
+    [Timestamp] // Concurrency token
     public byte[] RowVersion { get; set; } = [];
 
     public void ReserveStock(int quantity) => DecreaseStock(quantity);

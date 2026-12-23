@@ -17,4 +17,11 @@ The .NET 10 SDK, or Visual Studio 2026 (version 18.0 or later) with the ASP.NET 
 2. Start the project from Visual Studio, or run `dotnet run --launch-profile https`. Restart it if it was already running, so that it picks up the signing key. It answers on https://localhost:7020.
 3. Send a token in an Authorization header, after the word Bearer and a space, to /restricted-content or /api/documents/1.
 
+What to expect:
+
+- Alice can open /restricted-content and /api/documents/1.
+- Bob is under 21 and does not own document 1, so he gets 403 from both. He owns document 2.
+- Dana has the Admin role, so she can send DELETE /api/documents/1.
+- Without a token, both addresses return 401. The address / is public.
+
 The tokens work only in the Development environment on your own computer.

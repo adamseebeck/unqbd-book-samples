@@ -61,28 +61,21 @@ public class OrderService : IOrderService
         Guid orderId,
         CancellationToken cancellationToken = default)
     {
+        // Leaving the method without a commit rolls everything back
         await using var transaction = await _unitOfWork.BeginTransactionAsync(cancellationToken);
 
-        try
-        {
-            var order = await _unitOfWork.Orders.GetByIdAsync(orderId, cancellationToken);
-            if (order is null)
-                return false;
+        var order = await _unitOfWork.Orders.GetByIdAsync(orderId, cancellationToken);
+        if (order is null)
+            return false;
 
-            // Business logic: update order status and inventory atomically
-            order.StartProcessing();
-            _unitOfWork.Orders.Update(order);
+        // Business logic: update order status and inventory atomically
+        order.StartProcessing();
+        _unitOfWork.Orders.Update(order);
 
-            // Simulate inventory update (would use IInventoryRepository in real implementation)
-            await _unitOfWork.SaveChangesAsync(cancellationToken);
-            await transaction.CommitAsync(cancellationToken);
+        // Simulate inventory update (would use IInventoryRepository in real implementation)
+        await _unitOfWork.SaveChangesAsync(cancellationToken);
+        await transaction.CommitAsync(cancellationToken);
 
-            return true;
-        }
-        catch
-        {
-            await transaction.RollbackAsync(cancellationToken);
-            throw;
-        }
+        return true;
     }
 }

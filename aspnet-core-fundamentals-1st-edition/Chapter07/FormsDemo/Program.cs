@@ -91,7 +91,7 @@ app.MapPost("/api/upload-streaming", async (HttpContext context) =>
             var fileName = section.GetContentDispositionHeader()?.FileName.Value;
             if (!string.IsNullOrEmpty(fileName))
             {
-                // The client's file name is not safe in a path, so store under a generated one
+                // Never use the client's file name in a path
                 Directory.CreateDirectory("uploads");
                 await using var fileStream = System.IO.File.Create(
                     Path.Combine("uploads", Path.GetRandomFileName()));
@@ -112,7 +112,6 @@ if (app.Environment.IsDevelopment())
 {
     app.MapPost("/api/debug", async (HttpRequest request) =>
     {
-        // Return the form or JSON exactly as it arrived
         using var reader = new StreamReader(request.Body);
         return Results.Text(await reader.ReadToEndAsync());
     });

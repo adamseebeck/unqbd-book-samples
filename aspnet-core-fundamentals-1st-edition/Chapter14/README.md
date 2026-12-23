@@ -17,6 +17,6 @@ dotnet user-jwts create
 dotnet run
 ```
 
-`dotnet user-jwts create` makes a test token for your own computer and prints it. Paste it into `CommerceApi.http` and send the requests. The OpenAPI documents are at `/openapi/v1.json` and `/openapi/v2.json`, in the Development environment only.
+`dotnet user-jwts create` makes a test token for your own computer, prints it, and saves the settings that `AddJwtBearer` reads. Paste the token into `CommerceApi.http` and send the requests. The OpenAPI documents are at `/openapi/v1.json` and `/openapi/v2.json`, in the Development environment only.
 
 The build shows warnings AV0027, AV0029, and AV0030. They recommend the separate Asp.Versioning.OpenApi package, which this example doesn't need.

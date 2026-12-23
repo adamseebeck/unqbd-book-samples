@@ -62,10 +62,7 @@ app.MapControllers();
 app.MapHealthChecks("/health/ready", new HealthCheckOptions
 {
     Predicate = check => check.Tags.Contains("ready"),
-    ResultStatusCodes =
-    {
-        [HealthStatus.Degraded] = StatusCodes.Status503ServiceUnavailable
-    }
+    ResultStatusCodes = { [HealthStatus.Degraded] = StatusCodes.Status503ServiceUnavailable }
 });
 app.MapHealthChecks("/health/live", new HealthCheckOptions
 {
@@ -123,8 +120,7 @@ public class DatabaseHealthCheck : IHealthCheck
         }
         catch (Exception) when (cts.IsCancellationRequested)
         {
-            // SqlClient throws SqlException for a canceled command,
-            // not OperationCanceledException
+            // A canceled SQL command throws SqlException
             return HealthCheckResult.Degraded("Database response slow");
         }
         catch (Exception ex)

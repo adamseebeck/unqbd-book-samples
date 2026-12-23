@@ -35,7 +35,6 @@ public class OrderService
             return Result<Order>.Failure("Customer profile not found");
         }
 
-        // EnableRetryOnFailure needs the whole transaction inside an execution strategy
         var strategy = _context.Database.CreateExecutionStrategy();
 
         return await strategy.ExecuteAsync(async () =>
@@ -156,20 +155,11 @@ public class OrderService
                     .FindAsync(destinationId);
 
                 if (source is null || destination is null)
-                {
                     return Result.Failure("Inventory item not found");
-                }
-
                 if (source.ProductId != destination.ProductId)
-                {
-                    return Result.Failure(
-                        "Both items must hold the same product");
-                }
-
+                    return Result.Failure("Items hold different products");
                 if (quantity < 1 || source.Quantity < quantity)
-                {
                     return Result.Failure("Not enough stock");
-                }
 
                 source.DecreaseStock(quantity);
                 destination.IncreaseStock(quantity);

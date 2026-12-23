@@ -35,13 +35,11 @@ public class CsvOutputFormatter : TextOutputFormatter
         {
             // Quote the name, because it can contain a comma
             var name = order.CustomerName.Replace("\"", "\"\"");
-
-            // A spreadsheet can run a cell that starts with one of these
-            // as a formula, so mark it as text.
+            // Stop a spreadsheet from running the name as a formula
             if (name.Length > 0 && "=+-@\t\r".Contains(name[0]))
                 name = "'" + name;
 
-            buffer.AppendLine($"{order.Id},\"{name}\",{order.OrderDate:O},{order.TotalAmount.ToString(System.Globalization.CultureInfo.InvariantCulture)}");
+            buffer.AppendLine(FormattableString.Invariant($"{order.Id},\"{name}\",{order.OrderDate:O},{order.TotalAmount}"));
         }
 
         return buffer.ToString();

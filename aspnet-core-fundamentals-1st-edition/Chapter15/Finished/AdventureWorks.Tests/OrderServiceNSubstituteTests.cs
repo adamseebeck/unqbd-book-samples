@@ -6,11 +6,7 @@ public class OrderServiceNSubstituteTests
     public async Task CreateOrderAsync_WithSufficientInventory_CreatesOrder()
     {
         // Arrange
-        var request = new CreateOrderRequest
-        {
-            CustomerId = 1,
-            Items = [new() { ProductId = 1, Quantity = 5 }]
-        };
+        var request = new CreateOrderRequest { CustomerId = 1, Items = [new() { ProductId = 1, Quantity = 5 }] };
         var orderRepoSub = Substitute.For<IOrderRepository>();
         var inventorySub = Substitute.For<IInventoryService>();
         inventorySub.CheckAvailabilityAsync(1, 5).Returns(true);

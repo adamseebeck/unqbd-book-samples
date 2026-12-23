@@ -17,7 +17,7 @@ public class CreateOrderModel : PageModel
         }
 
         // Process the order with bound LineItems collection
-        var orderId = Guid.NewGuid(); // Save the order here and use its real ID
+        var orderId = Guid.NewGuid(); // Use the saved order's ID here
         return RedirectToPage("OrderConfirmation", new { id = orderId });
     }
 }

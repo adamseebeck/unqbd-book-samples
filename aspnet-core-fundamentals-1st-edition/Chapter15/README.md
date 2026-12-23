@@ -18,4 +18,4 @@
 dotnet test AdventureWorks.Finished.slnx
 ```
 
-The tests create two databases, `AdventureWorks_Test` and `AdventureWorks_IntegrationTest`, and delete every row in them between tests. The fixtures refuse to reset a database with any other name. Don't keep data you need in a database with one of these names.
+The tests create two databases, `AdventureWorks_Test` and `AdventureWorks_IntegrationTest`, and delete every row in them between tests. The fixtures refuse to reset a database with any other name. Don't keep data you need in a database with one of these names. The build shows a few nullable warnings in the fixtures, which you can ignore.

@@ -83,8 +83,7 @@ app.UseExceptionHandler(exceptionHandlerApp =>
             }
         });
 
-        // The client accepts only another format, such as CSV
-        if (!written)
+        if (!written) // The client does not accept JSON
             await context.Response.WriteAsync("An error occurred");
     });
 });

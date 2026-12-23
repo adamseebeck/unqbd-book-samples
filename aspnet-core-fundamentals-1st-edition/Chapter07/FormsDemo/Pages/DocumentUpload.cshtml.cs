@@ -9,7 +9,7 @@ public class DocumentUploadModel : PageModel
     {
         if (!ModelState.IsValid) return Page();
 
-        // Never use the browser's file name in a path: it can contain ".." and escape the folder
+        // Never use the browser's file name in a path
         Directory.CreateDirectory("uploads");
         var filePath = Path.Combine("uploads", Path.GetRandomFileName());
         await using var stream = System.IO.File.Create(filePath);

@@ -48,7 +48,7 @@ public class DetailsModel : PageModel
             return Forbid();
         }
 
-        // Only one request can move the order out of Completed, so it is refunded once
+        // Only one request can leave Completed, so it is refunded once
         if (!await _orderRepository.TryChangeStatusAsync(Id, "Completed", "Refunding"))
         {
             return RedirectToPage(new { id = Id });

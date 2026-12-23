@@ -29,10 +29,7 @@ public class OrderService : IOrderService
         return new PagedResponse<OrderDto>(items, pageNumber, pageSize, totalCount);
     }
 
-    public async Task<IReadOnlyList<OrderDto>> GetAllAsync(CancellationToken ct)
-    {
-        return await _repository.GetAllAsync(ct);
-    }
+    public Task<IReadOnlyList<OrderDto>> GetAllAsync(CancellationToken ct) => _repository.GetAllAsync(ct);
 
     public async Task<OrderDto?> GetByIdAsync(Guid id, CancellationToken ct)
     {
@@ -41,8 +38,7 @@ public class OrderService : IOrderService
 
     public async Task<OrderDto> CreateAsync(CreateOrderRequest request, CancellationToken ct)
     {
-        // A real service reads the product name and the prices
-        // from its product data
+        // A real service reads names and prices from its product data
         var order = new OrderDto(
             Guid.NewGuid(),
             request.CustomerName,

@@ -24,4 +24,6 @@ FormsDemo answers on https://localhost:7017. Open one of these pages:
 - /Payment (Step 9)
 - /DebugForm (Step 11)
 
+The POST endpoint /api/orders/checked (Step 10) treats customer 999 as suspended. OrderEntry keeps orders in memory, so they are lost when the application stops.
+
 Neither project has a sign-in, so do not put them on a public server as they are. Chapters 8 and 9 add one. Uploaded files are saved in the uploads folder of each project, outside wwwroot.

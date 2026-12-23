@@ -40,7 +40,7 @@ public class CreateModel : PageModel
                 return Page();
             }
 
-            // Never trust the browser's file name: check the type, then choose our own name
+            // Check the type, then choose our own file name
             var extension = Path.GetExtension(PurchaseOrderFile.FileName).ToLowerInvariant();
             if (extension is not (".pdf" or ".docx"))
             {
@@ -48,7 +48,7 @@ public class CreateModel : PageModel
                 return Page();
             }
 
-            // Keep uploads outside wwwroot so they are not served to anyone who has the URL
+            // Outside wwwroot, so nobody can open an upload by its URL
             var uploadsFolder = Path.Combine(_environment.ContentRootPath, "uploads");
             Directory.CreateDirectory(uploadsFolder);
 

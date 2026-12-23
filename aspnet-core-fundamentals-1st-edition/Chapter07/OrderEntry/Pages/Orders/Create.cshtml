@@ -93,7 +93,6 @@
 
             // Clear values
             row.querySelectorAll('input').forEach(input => input.value = '');
-
             // Read the rules again, so the new row is checked too
             $('#orderForm').removeData('validator').removeData('unobtrusiveValidation');
             $.validator.unobtrusive.parse('#orderForm');

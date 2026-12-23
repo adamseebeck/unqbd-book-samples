@@ -1,8 +1,10 @@
 // What Is an Exception?
-// These lines stop the program with an error. Remove the // marks to see it happen.
-// int x = 10;
-// int y = 0;
-// int result = x / y; // This throws a DivideByZeroException
+// The next five lines stop the program with an error. Remove their // marks to see it happen.
+// {
+//     int x = 10;
+//     int y = 0;
+//     int result = x / y; // This throws a DivideByZeroException
+// }
 
 // Using try and catch
 try

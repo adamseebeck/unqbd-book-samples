@@ -128,7 +128,8 @@ if (app.Environment.IsDevelopment())
     // Use the Chapter 8 login in a real application.
     app.MapPost("/dev/login/{userId}", (string userId) => Results.SignIn(
         new ClaimsPrincipal(new ClaimsIdentity(
-            [new Claim(ClaimTypes.NameIdentifier, userId), new Claim(ClaimTypes.Name, userId)],
+            [new Claim(ClaimTypes.NameIdentifier, userId), new Claim(ClaimTypes.Name, userId),
+                new Claim(ClaimTypes.Role, userId == "alice" ? "Admin" : "Customer")],
             CookieAuthenticationDefaults.AuthenticationScheme))));
 }
 
@@ -162,6 +163,6 @@ app.MapPost("/api/products", async (
     }
 })
 .RequireRateLimiting("authenticated-user")
-.RequireAuthorization();
+.RequireAuthorization(policy => policy.RequireRole("Admin"));
 
 app.Run();

@@ -43,16 +43,24 @@ app.UseWhen(
         healthApp.UseMiddleware<HealthCheckMiddleware>();
     });
 
-// Exception handling must wrap everything else
-app.UseExceptionHandler();
+// These two come first, so the log shows the final status code
+app.UseMiddleware<CorrelationIdMiddleware>();
+app.UseMiddleware<RequestTimingMiddleware>();
+
+// Exception handling wraps everything below.
+// A malformed request is a client error, so it keeps its 400 status code.
+app.UseExceptionHandler(new ExceptionHandlerOptions
+{
+    StatusCodeSelector = ex => ex is BadHttpRequestException badRequest
+        ? badRequest.StatusCode
+        : StatusCodes.Status500InternalServerError
+});
 app.UseStatusCodePages();
 
 // Security and infrastructure
 app.UseHttpsRedirection();
 
-// Custom middleware pipeline
-app.UseMiddleware<CorrelationIdMiddleware>();
-app.UseMiddleware<RequestTimingMiddleware>();
+// Converts domain exceptions to 400 and 404 responses
 app.UseMiddleware<DomainExceptionMiddleware>();
 
 // Routing and endpoints
@@ -110,7 +118,13 @@ public class CorrelationIdMiddleware : IMiddleware
             ?? Guid.NewGuid().ToString();
 
         context.Items["CorrelationId"] = correlationId;
-        context.Response.Headers["X-Correlation-ID"] = correlationId;
+
+        // The exception handler clears the headers, so set this one last
+        context.Response.OnStarting(() =>
+        {
+            context.Response.Headers["X-Correlation-ID"] = correlationId;
+            return Task.CompletedTask;
+        });
 
         using (_logger.BeginScope(
             new Dictionary<string, object> { ["CorrelationId"] = correlationId }))

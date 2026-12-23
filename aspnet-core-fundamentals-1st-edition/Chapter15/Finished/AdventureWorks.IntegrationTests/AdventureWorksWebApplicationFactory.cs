@@ -8,7 +8,7 @@ public class AdventureWorksWebApplicationFactory : WebApplicationFactory<Program
         {
             // Remove production DbContext
             var descriptor = services.SingleOrDefault(
-                d => d.ServiceType == typeof(DbContextOptions<AdventureWorksDbContext>));
+                d => d.ServiceType == typeof(IDbContextOptionsConfiguration<AdventureWorksDbContext>));
 
             if (descriptor != null)
                 services.Remove(descriptor);

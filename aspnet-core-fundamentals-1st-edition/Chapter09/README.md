@@ -1,4 +1,4 @@
-# Chapter 9: Authorization and Security Policies
+# Chapter 9: Authorization and Security Fundamentals
 
 WebApp is the Full Example: a fallback policy, an age policy, document ownership and an admin-only endpoint. The classes from Steps 4 to 6 are included. The Full Example does not register the dynamic policy provider from Step 4 or map the controllers from Steps 5 and 7.
 

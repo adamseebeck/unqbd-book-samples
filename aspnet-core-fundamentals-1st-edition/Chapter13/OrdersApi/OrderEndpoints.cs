@@ -56,6 +56,10 @@ public static class OrderEndpoints
             if (existing is null)
                 return Results.Problem(statusCode: 404, title: "Order not found");
 
+            if (request.CustomerName is not null
+                && string.IsNullOrWhiteSpace(request.CustomerName))
+                return Results.Problem(statusCode: 400, title: "Customer name cannot be empty");
+
             var updated = existing with
             {
                 CustomerName = request.CustomerName ?? existing.CustomerName,

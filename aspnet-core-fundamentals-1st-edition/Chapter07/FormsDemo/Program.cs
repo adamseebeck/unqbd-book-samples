@@ -72,8 +72,13 @@ app.MapPost("/api/upload-streaming", async (HttpContext context) =>
         return Results.BadRequest("Missing or invalid antiforgery token");
     }
 
-    var boundary = MediaTypeHeaderValue.Parse(context.Request.ContentType!).Boundary.Value!;
-    var reader = new MultipartReader(boundary, context.Request.Body);
+    if (!MediaTypeHeaderValue.TryParse(context.Request.ContentType, out var mediaType)
+        || string.IsNullOrEmpty(mediaType.Boundary.Value))
+    {
+        return Results.BadRequest("Send the file as multipart/form-data");
+    }
+
+    var reader = new MultipartReader(mediaType.Boundary.Value, context.Request.Body);
 
     var section = await reader.ReadNextSectionAsync();
     while (section != null)
@@ -100,12 +105,15 @@ app.MapPost("/api/orders/checked", (CreateOrderCommand command) =>
     Results.Created($"/api/orders/{Guid.NewGuid()}", null))
     .AddEndpointFilter<AsyncValidationFilter<CreateOrderCommand>>();
 
-app.MapPost("/api/debug", async (HttpRequest request) =>
+if (app.Environment.IsDevelopment())
 {
-    // Return the form or JSON exactly as it arrived
-    using var reader = new StreamReader(request.Body);
-    return Results.Text(await reader.ReadToEndAsync());
-});
+    app.MapPost("/api/debug", async (HttpRequest request) =>
+    {
+        // Return the form or JSON exactly as it arrived
+        using var reader = new StreamReader(request.Body);
+        return Results.Text(await reader.ReadToEndAsync());
+    });
+}
 
 app.MapPost("/api/orders", (CreateOrderCommand command) =>
     Results.Created($"/api/orders/{Guid.NewGuid()}", null))

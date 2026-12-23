@@ -86,11 +86,17 @@
             var row = table.insertRow();
 
             // Clone the first row's HTML and update indices
-            var newRowHtml = table.rows[0].innerHTML.replace(/\[0\]/g, '[' + rowCount + ']');
+            var newRowHtml = table.rows[0].innerHTML
+                .replace(/\[0\]/g, '[' + rowCount + ']')
+                .replace(/_0__/g, '_' + rowCount + '__');
             row.innerHTML = newRowHtml;
 
             // Clear values
             row.querySelectorAll('input').forEach(input => input.value = '');
+
+            // Read the validation rules again, so the new row is checked too
+            $('#orderForm').removeData('validator').removeData('unobtrusiveValidation');
+            $.validator.unobtrusive.parse('#orderForm');
         }
 
         function removeRow(btn) {

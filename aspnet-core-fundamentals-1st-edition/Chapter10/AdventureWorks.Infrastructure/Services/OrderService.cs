@@ -57,7 +57,8 @@ public class OrderService
                     var inventory = await _context.InventoryItems
                         .Include(i => i.Product)
                         .FirstOrDefaultAsync(
-                            i => i.ProductId == item.ProductId,
+                            i => i.ProductId == item.ProductId
+                                && i.Quantity >= item.Quantity,
                             cancellationToken);
 
                     if (inventory == null || inventory.Quantity < item.Quantity)
@@ -159,6 +160,11 @@ public class OrderService
                     return Result.Failure("Inventory item not found");
                 }
 
+                if (source.ProductId != destination.ProductId)
+                {
+                    return Result.Failure("Both items must hold the same product");
+                }
+
                 if (quantity < 1 || source.Quantity < quantity)
                 {
                     return Result.Failure("Not enough stock");
@@ -171,6 +177,12 @@ public class OrderService
                 await transaction.CommitAsync();
 
                 return Result.Success();
+            }
+            catch (DbUpdateConcurrencyException)
+            {
+                await transaction.RollbackAsync();
+                return Result.Failure(
+                    "Inventory was modified by another transaction. Please retry.");
             }
             catch (Exception)
             {

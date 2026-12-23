@@ -41,6 +41,7 @@ public class OrderService : IOrderService
 
     public async Task<OrderDto> CreateAsync(CreateOrderRequest request, CancellationToken ct)
     {
+        // A real service reads the product name and the prices from its product data
         var order = new OrderDto(
             Guid.NewGuid(),
             request.CustomerName,

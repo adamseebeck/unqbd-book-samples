@@ -3,6 +3,8 @@ public abstract class PaymentInfo
     public string Type { get; set; } = string.Empty;
 }
 
+// For the binding example only. In a real application, use the payment
+// provider's own card fields, so card numbers never reach your server.
 public class CreditCardInfo : PaymentInfo
 {
     public string CardNumber { get; set; } = string.Empty;

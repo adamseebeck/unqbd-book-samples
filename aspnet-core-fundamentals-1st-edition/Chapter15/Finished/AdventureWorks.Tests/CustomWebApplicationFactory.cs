@@ -9,7 +9,7 @@ public class CustomWebApplicationFactory : WebApplicationFactory<Program>
         {
             // Remove the app's DbContext registration
             var descriptor = services.SingleOrDefault(
-                d => d.ServiceType == typeof(DbContextOptions<AdventureWorksDbContext>));
+                d => d.ServiceType == typeof(IDbContextOptionsConfiguration<AdventureWorksDbContext>));
 
             if (descriptor != null)
             {

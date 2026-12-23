@@ -1,4 +1,4 @@
-# Chapter 7: Model Binding, Validation, and Forms
+# Chapter 7: Forms, Model Binding, and Validation
 
 - FormsDemo is the project from the steps.
 - OrderEntry is the Full Example: an order form with line items, a money value, a file upload and a details page.

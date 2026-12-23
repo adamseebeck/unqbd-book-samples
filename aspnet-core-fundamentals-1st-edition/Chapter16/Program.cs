@@ -113,16 +113,17 @@ public class DatabaseHealthCheck : IHealthCheck
         HealthCheckContext context,
         CancellationToken cancellationToken = default)
     {
+        using var cts = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
+        cts.CancelAfter(TimeSpan.FromSeconds(3));
+
         try
         {
-            using var cts = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
-            cts.CancelAfter(TimeSpan.FromSeconds(3));
-
             await _dbContext.Database.ExecuteSqlRawAsync("SELECT 1", cts.Token);
             return HealthCheckResult.Healthy();
         }
-        catch (OperationCanceledException)
+        catch (Exception) when (cts.IsCancellationRequested)
         {
+            // SqlClient throws SqlException, not OperationCanceledException, when a command is canceled
             return HealthCheckResult.Degraded("Database response slow");
         }
         catch (Exception ex)

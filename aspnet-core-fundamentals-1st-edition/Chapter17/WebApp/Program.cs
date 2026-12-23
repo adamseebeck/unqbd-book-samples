@@ -17,7 +17,9 @@ builder.WebHost.ConfigureKestrel(options =>
     options.Limits.Http2.InitialConnectionWindowSize = 1024 * 1024; // 1 MB
     options.Limits.Http2.InitialStreamWindowSize = 1024 * 1024; // 1 MB
 
-    // Request drain rate prevents slowloris attacks
+    // Close connections that send the body too slowly. The default is
+    // stricter: 240 bytes a second after 5 seconds. RequestHeadersTimeout
+    // stops slowloris attacks, which send the headers slowly.
     options.Limits.MinRequestBodyDataRate = new MinDataRate(
         bytesPerSecond: 100,
         gracePeriod: TimeSpan.FromSeconds(10));

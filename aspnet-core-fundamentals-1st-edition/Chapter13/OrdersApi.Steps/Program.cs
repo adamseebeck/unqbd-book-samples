@@ -138,6 +138,12 @@ app.MapPatch("/api/orders/{id:guid}", async (
         return Results.Problem(statusCode: 404, title: "Order not found");
     }
 
+    if (request.CustomerName is not null
+        && string.IsNullOrWhiteSpace(request.CustomerName))
+    {
+        return Results.Problem(statusCode: 400, title: "Customer name cannot be empty");
+    }
+
     // Apply partial updates - only modify provided fields
     var updatedOrder = existingOrder with
     {

@@ -14,7 +14,7 @@
 3. Create the database with the two commands in Step 2 of the chapter. Use the password from .env.
 4. Open http://localhost:8080/healthz/ready and http://localhost:8080/api/products.
 
-Without Docker, start Api from Visual Studio. It uses LocalDB and a Redis server on localhost:6379. `/healthz/live` answers without either of them.
+Without Docker, first create the database: in the solution folder, run `dotnet ef database update --project src/Infrastructure --startup-project src/Api` (this needs the dotnet-ef tool: `dotnet tool install --global dotnet-ef --version 10.0.*`). Then start Api from Visual Studio. It uses LocalDB and a Redis server on localhost:6379. `/healthz/live` answers without either of them.
 
 ## Run the pipeline
 Copy the solution to the root of a GitHub repository. In .github/workflows/deploy.yml, replace myregistry with the name of your registry, and add ACR_USERNAME and ACR_PASSWORD as repository secrets.

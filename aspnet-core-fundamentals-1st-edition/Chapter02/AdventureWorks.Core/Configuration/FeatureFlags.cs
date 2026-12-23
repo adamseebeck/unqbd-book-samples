@@ -9,6 +9,6 @@ public class FeatureFlags
     [Range(1, 500)]
     public int MaxOrderItems { get; set; }
 
-    [Required]
+    [Required, MinLength(1)]
     public string[] SupportedCurrencies { get; set; } = Array.Empty<string>();
 }

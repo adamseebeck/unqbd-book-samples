@@ -36,7 +36,13 @@ app.Use(async (context, next) =>
         ?? Guid.NewGuid().ToString();
 
     context.Items["CorrelationId"] = correlationId;
-    context.Response.Headers["X-Correlation-ID"] = correlationId;
+
+    // The exception handler clears the headers, so set this one last
+    context.Response.OnStarting(() =>
+    {
+        context.Response.Headers["X-Correlation-ID"] = correlationId;
+        return Task.CompletedTask;
+    });
 
     var logger = context.RequestServices.GetRequiredService<ILogger<Program>>();
     using (logger.BeginScope(new Dictionary<string, object>
@@ -51,9 +57,6 @@ app.Use(async (context, next) =>
 // 1. Exception handling must wrap everything to catch all errors
 app.UseExceptionHandler();
 app.UseStatusCodePages();
-
-// Converts domain exceptions to 400 and 404 responses
-app.UseMiddleware<DomainExceptionMiddleware>();
 
 // 2. HTTPS redirection before routing ensures secure URLs
 app.UseHttpsRedirection();
@@ -90,7 +93,11 @@ app.UseAuthorization();
 // 7. Antiforgery for form submissions (if using MVC/Razor Pages)
 app.UseAntiforgery();
 
-// 8. Endpoints execute last
+// 8. Converts domain exceptions to 400 and 404 responses.
+// It comes after the timing middleware, so the log shows the final status code.
+app.UseMiddleware<DomainExceptionMiddleware>();
+
+// 9. Endpoints execute last
 app.MapControllers();
 app.MapGet("/", () => "Hello World");
 

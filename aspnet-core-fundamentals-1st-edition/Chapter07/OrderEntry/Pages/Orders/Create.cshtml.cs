@@ -67,6 +67,8 @@ public class CreateModel : PageModel
             {
                 ProductId = li.ProductId,
                 Quantity = li.Quantity,
+                // Staff type the price here. In a shop, look it up by ProductId
+                // and never take it from the browser.
                 UnitPrice = li.UnitPrice,
                 ProductName = "Product " + li.ProductId // Simplified lookup
             }).ToList(),

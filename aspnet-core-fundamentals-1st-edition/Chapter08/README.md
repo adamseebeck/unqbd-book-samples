@@ -14,7 +14,7 @@ LibraryAuth is the Full Example: cookie sign-in for pages, JWT Bearer tokens for
        dotnet user-secrets init
        dotnet user-secrets set "Jwt:Key" "<at least 32 random characters>"
 
-2. Open the Package Manager Console and run `Update-Database`. The InitialCreate migration is already in the project.
+2. Open the Package Manager Console and run `Update-Database`. The InitialCreate migration is already in the project. From a command line, run `dotnet ef database update` in the project folder (this needs the dotnet-ef tool: `dotnet tool install --global dotnet-ef --version 10.0.*`).
 3. Start the project with its https profile. It answers on https://localhost:7019.
 
 Create an account by sending email, password (12 characters or more) and fullName as JSON to POST /api/auth/register. Then sign in at /Account/Login and open /Dashboard, or send email and password to POST /api/auth/login to get tokens for the API.

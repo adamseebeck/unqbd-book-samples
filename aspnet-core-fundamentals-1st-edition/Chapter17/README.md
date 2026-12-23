@@ -1,4 +1,4 @@
-# Chapter 17: Performance and Memory Optimization
+# Chapter 17: Performance Optimization and Benchmarking
 
 Two projects:
 

@@ -26,7 +26,21 @@ builder.Services.AddValidation(); // Checks the input of Minimal API endpoints
 builder.Services.AddScoped<OrderService>();
 
 // Sign-in (Chapter 8)
-builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationScheme).AddCookie();
+builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationScheme)
+    .AddCookie(options =>
+    {
+        // This API has no sign-in page, so it answers 401 or 403 instead of redirecting
+        options.Events.OnRedirectToLogin = context =>
+        {
+            context.Response.StatusCode = StatusCodes.Status401Unauthorized;
+            return Task.CompletedTask;
+        };
+        options.Events.OnRedirectToAccessDenied = context =>
+        {
+            context.Response.StatusCode = StatusCodes.Status403Forbidden;
+            return Task.CompletedTask;
+        };
+    });
 builder.Services.AddAuthorization();
 
 var app = builder.Build();
@@ -43,11 +57,13 @@ if (app.Environment.IsDevelopment())
     {
         var keyboard = new InventoryItem { Product = new Product { Name = "Keyboard", Price = 49.50m }, Quantity = 10 };
         var mouse = new InventoryItem { Product = new Product { Name = "Mouse", Price = 19.95m }, Quantity = 5 };
-        context.AddRange(keyboard, mouse);
+        // A second, empty storage place for the keyboard, so there is somewhere to move stock to
+        var keyboardStore = new InventoryItem { Product = keyboard.Product, Quantity = 0 };
+        context.AddRange(keyboard, mouse, keyboardStore);
         context.Add(new Customer { UserId = "alice", Name = "Alice" });
         context.Add(new Customer { UserId = "bob", Name = "Bob" });
         await context.SaveChangesAsync();
-        return Results.Ok(new[] { keyboard, mouse }.Select(i => new { i.Id, i.ProductId, i.Product.Name, i.Quantity }));
+        return Results.Ok(new[] { keyboard, mouse, keyboardStore }.Select(i => new { i.Id, i.ProductId, i.Product.Name, i.Quantity }));
     });
 
     // The user "warehouse" gets the role that may move stock

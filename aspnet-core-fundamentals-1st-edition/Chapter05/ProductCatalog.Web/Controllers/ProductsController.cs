@@ -28,7 +28,8 @@ public class ProductsController : ControllerBase
         [FromQuery] int pageSize = 20)
     {
         _logger.LogInformation("Searching products with query: {Query}", q);
-        var results = await _productService.SearchAsync(q, page, pageSize);
+        var results = await _productService.SearchAsync(
+            q, Math.Max(page, 1), Math.Clamp(pageSize, 1, 100));
         return Ok(results);
     }
 

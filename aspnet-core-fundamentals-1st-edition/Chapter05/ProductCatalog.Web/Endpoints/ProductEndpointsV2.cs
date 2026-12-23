@@ -21,7 +21,8 @@ public static class ProductEndpointsV2
             [FromQuery] int page = 1,
             [FromQuery] int pageSize = 20) =>
         {
-            var results = await service.SearchAsync(q, page, pageSize);
+            var results = await service.SearchAsync(
+            q, Math.Max(page, 1), Math.Clamp(pageSize, 1, 100));
             return TypedResults.Ok(results);
         });
 

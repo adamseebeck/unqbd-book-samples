@@ -15,7 +15,7 @@ Two projects:
 
 1. Create the database. In the Visual Studio Package Manager Console, run `Update-Database`. From a command line, run `dotnet ef database update` in the FullExample folder. This needs the dotnet-ef tool: `dotnet tool install --global dotnet-ef --version 10.0.*`.
 2. Start the project.
-3. `POST /dev/login/alice` signs you in. This endpoint exists only in Development. Use the login from Chapter 8 in a real application.
+3. `POST /dev/login/alice` signs you in with the Admin role, which adding a product needs. Any other name gets the Customer role. This endpoint exists only in Development. Use the login from Chapter 8 in a real application.
 4. `POST /api/products` with `{ "name": "Keyboard", "price": 49.50 }` adds a product.
 5. `GET /api/products/1` reads it.
 

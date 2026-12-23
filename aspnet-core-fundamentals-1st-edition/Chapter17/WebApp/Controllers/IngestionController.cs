@@ -19,6 +19,7 @@ public class IngestionController : ControllerBase
     }
 
     [HttpPost("batch")]
+    [RequestSizeLimit(10 * 1024 * 1024)] // 10 MB: the result stays in memory
     public async Task<IActionResult> ProcessBatch()
     {
         var byteBuffer = ArrayPool<byte>.Shared.Rent(16384);
@@ -90,7 +91,8 @@ public class IngestionController : ControllerBase
                     // Combine previous partial line with current segment
                     if (partialLineLength + lineSegment.Length > partialLineBuffer.Length)
                     {
-                        throw new InvalidOperationException("Line exceeds maximum length");
+                        throw new BadHttpRequestException(
+                            "Line exceeds maximum length", StatusCodes.Status413PayloadTooLarge);
                     }
 
                     lineSegment.CopyTo(partialLineBuffer.AsSpan(partialLineLength));
@@ -114,7 +116,8 @@ public class IngestionController : ControllerBase
             var remaining = data.Slice(lineStart);
             if (partialLineLength + remaining.Length > partialLineBuffer.Length)
             {
-                throw new InvalidOperationException("Line exceeds maximum length");
+                throw new BadHttpRequestException(
+                    "Line exceeds maximum length", StatusCodes.Status413PayloadTooLarge);
             }
             remaining.CopyTo(partialLineBuffer.AsSpan(partialLineLength));
             partialLineLength += remaining.Length;

@@ -12,7 +12,21 @@ using Polly.Timeout;
 var builder = WebApplication.CreateBuilder(args);
 
 // Sign-in (Chapter 8)
-builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationScheme).AddCookie();
+builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationScheme)
+    .AddCookie(options =>
+    {
+        // This API has no sign-in page, so it answers 401 or 403 instead of redirecting
+        options.Events.OnRedirectToLogin = context =>
+        {
+            context.Response.StatusCode = StatusCodes.Status401Unauthorized;
+            return Task.CompletedTask;
+        };
+        options.Events.OnRedirectToAccessDenied = context =>
+        {
+            context.Response.StatusCode = StatusCodes.Status403Forbidden;
+            return Task.CompletedTask;
+        };
+    });
 builder.Services.AddAuthorization();
 builder.Services.AddScoped<IUserService, UserService>();
 
@@ -204,6 +218,11 @@ app.MapPost("/api/checkout/{orderNumber}", async (string orderNumber, PaymentGat
     {
         // The payment may still have gone through: check with the provider before trying again
         return Results.Json(new { error = "Payment status unknown" }, statusCode: StatusCodes.Status504GatewayTimeout);
+    }
+    catch (HttpRequestException ex) when ((int?)ex.StatusCode is 400 or 402 or 422)
+    {
+        // The provider refused the payment, for example a declined card: nothing was charged
+        return Results.Json(new { error = "Payment refused" }, statusCode: StatusCodes.Status422UnprocessableEntity);
     }
     catch (HttpRequestException)
     {

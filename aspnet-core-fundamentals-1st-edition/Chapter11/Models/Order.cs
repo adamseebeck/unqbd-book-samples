@@ -7,7 +7,7 @@ public class Order
     public string? CancellationReason { get; private set; }
     public ICollection<OrderItem> Items { get; private set; } = new List<OrderItem>();
 
-    private Order() { } // EF Core protected constructor
+    private Order() { } // Used by EF Core when it loads an order
 
     public Order(Guid customerId, IEnumerable<OrderItem> items)
     {

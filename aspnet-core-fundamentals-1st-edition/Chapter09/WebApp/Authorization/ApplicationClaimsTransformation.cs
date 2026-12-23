@@ -20,6 +20,12 @@ public class ApplicationClaimsTransformation : IClaimsTransformation
             return principal;
         }
 
+        // This method can run more than once for a request, so add the claims only once
+        if (principal.HasClaim(c => c.Type is "Permission" or "DateOfBirth"))
+        {
+            return principal;
+        }
+
         var permissions = await _userRepository.GetPermissionsAsync(userId);
         var dateOfBirth = await _userRepository.GetDateOfBirthAsync(userId);
         var identity = (ClaimsIdentity)principal.Identity;

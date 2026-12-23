@@ -207,7 +207,8 @@ app.MapGet("/api/user/limited", (ClaimsPrincipal user) => Results.Ok(user.Identi
 
 app.MapPost("/api/checkout/{orderNumber}", async (string orderNumber, PaymentGatewayService payments) =>
 {
-    // The amount comes from your own order data, never from the caller
+    // A real shop loads the order here and checks that it belongs to the signed-in user.
+    // The amount comes from that order, never from the caller.
     var request = new PaymentRequest(orderNumber, 49.50m);
 
     try

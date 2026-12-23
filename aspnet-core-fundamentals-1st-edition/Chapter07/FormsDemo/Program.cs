@@ -72,13 +72,15 @@ app.MapPost("/api/upload-streaming", async (HttpContext context) =>
         return Results.BadRequest("Missing or invalid antiforgery token");
     }
 
-    if (!MediaTypeHeaderValue.TryParse(context.Request.ContentType, out var mediaType)
+    if (!MediaTypeHeaderValue.TryParse(
+            context.Request.ContentType, out var mediaType)
         || string.IsNullOrEmpty(mediaType.Boundary.Value))
     {
         return Results.BadRequest("Send the file as multipart/form-data");
     }
 
-    var reader = new MultipartReader(mediaType.Boundary.Value, context.Request.Body);
+    var reader = new MultipartReader(
+        mediaType.Boundary.Value, context.Request.Body);
 
     var section = await reader.ReadNextSectionAsync();
     while (section != null)

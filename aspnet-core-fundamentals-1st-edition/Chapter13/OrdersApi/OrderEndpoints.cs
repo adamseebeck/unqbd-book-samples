@@ -58,7 +58,8 @@ public static class OrderEndpoints
 
             if (request.CustomerName is not null
                 && string.IsNullOrWhiteSpace(request.CustomerName))
-                return Results.Problem(statusCode: 400, title: "Customer name cannot be empty");
+                return Results.Problem(statusCode: 400,
+                    title: "Customer name cannot be empty");
 
             var updated = existing with
             {

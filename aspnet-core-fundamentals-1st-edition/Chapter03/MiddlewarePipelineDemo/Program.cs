@@ -37,7 +37,7 @@ app.Use(async (context, next) =>
 
     context.Items["CorrelationId"] = correlationId;
 
-    // The exception handler clears the headers, so set this one last
+    // The exception handler clears headers, so set this one last
     context.Response.OnStarting(() =>
     {
         context.Response.Headers["X-Correlation-ID"] = correlationId;

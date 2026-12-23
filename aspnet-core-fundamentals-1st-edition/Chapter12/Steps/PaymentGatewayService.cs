@@ -26,8 +26,9 @@ public class PaymentGatewayService
                 {
                     Content = JsonContent.Create(request)
                 };
-                // One key per order, so the provider can take only one payment.
-                // Use the header name that your provider documents.
+                // One key per order, so the provider takes only
+                // one payment. Use the header name that your
+                // provider documents.
                 message.Headers.Add("Idempotency-Key", request.OrderNumber);
                 return await _httpClient.SendAsync(message, token);
             },

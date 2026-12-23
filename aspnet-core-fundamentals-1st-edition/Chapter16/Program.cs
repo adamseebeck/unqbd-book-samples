@@ -123,7 +123,8 @@ public class DatabaseHealthCheck : IHealthCheck
         }
         catch (Exception) when (cts.IsCancellationRequested)
         {
-            // SqlClient throws SqlException, not OperationCanceledException, when a command is canceled
+            // SqlClient throws SqlException for a canceled command,
+            // not OperationCanceledException
             return HealthCheckResult.Degraded("Database response slow");
         }
         catch (Exception ex)

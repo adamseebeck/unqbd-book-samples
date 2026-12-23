@@ -20,7 +20,8 @@ public class ApplicationClaimsTransformation : IClaimsTransformation
             return principal;
         }
 
-        // This method can run more than once for a request, so add the claims only once
+        // This method can run more than once for a request,
+        // so add the claims only once
         if (principal.HasClaim(c => c.Type is "Permission" or "DateOfBirth"))
         {
             return principal;

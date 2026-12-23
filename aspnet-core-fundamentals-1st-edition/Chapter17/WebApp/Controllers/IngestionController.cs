@@ -92,7 +92,8 @@ public class IngestionController : ControllerBase
                     if (partialLineLength + lineSegment.Length > partialLineBuffer.Length)
                     {
                         throw new BadHttpRequestException(
-                            "Line exceeds maximum length", StatusCodes.Status413PayloadTooLarge);
+                            "Line exceeds maximum length",
+                            StatusCodes.Status413PayloadTooLarge);
                     }
 
                     lineSegment.CopyTo(partialLineBuffer.AsSpan(partialLineLength));
@@ -117,7 +118,8 @@ public class IngestionController : ControllerBase
             if (partialLineLength + remaining.Length > partialLineBuffer.Length)
             {
                 throw new BadHttpRequestException(
-                    "Line exceeds maximum length", StatusCodes.Status413PayloadTooLarge);
+                    "Line exceeds maximum length",
+                    StatusCodes.Status413PayloadTooLarge);
             }
             remaining.CopyTo(partialLineBuffer.AsSpan(partialLineLength));
             partialLineLength += remaining.Length;

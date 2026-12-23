@@ -48,11 +48,11 @@ app.UseMiddleware<CorrelationIdMiddleware>();
 app.UseMiddleware<RequestTimingMiddleware>();
 
 // Exception handling wraps everything below.
-// A malformed request is a client error, so it keeps its 400 status code.
+// A malformed request is a client error, so it keeps status 400.
 app.UseExceptionHandler(new ExceptionHandlerOptions
 {
-    StatusCodeSelector = ex => ex is BadHttpRequestException badRequest
-        ? badRequest.StatusCode
+    StatusCodeSelector = ex => ex is BadHttpRequestException error
+        ? error.StatusCode
         : StatusCodes.Status500InternalServerError
 });
 app.UseStatusCodePages();
@@ -119,7 +119,7 @@ public class CorrelationIdMiddleware : IMiddleware
 
         context.Items["CorrelationId"] = correlationId;
 
-        // The exception handler clears the headers, so set this one last
+        // The exception handler clears headers, so set this one last
         context.Response.OnStarting(() =>
         {
             context.Response.Headers["X-Correlation-ID"] = correlationId;

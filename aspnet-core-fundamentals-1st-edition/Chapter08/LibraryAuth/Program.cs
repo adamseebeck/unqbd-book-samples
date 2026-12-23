@@ -142,12 +142,13 @@ app.MapPost("/api/auth/refresh", async (
         .Include(r => r.User)
         .FirstOrDefaultAsync(r => r.Token == tokenHash);
 
-    // A replaced token is being used again, so someone may have a copy.
+    // A replaced token is used again, so someone may have a copy.
     // End every session of this user.
     if (refreshToken?.IsRevoked == true)
     {
         await dbContext.RefreshTokens
-            .Where(r => r.UserId == refreshToken.UserId && r.Revoked == null)
+            .Where(r => r.UserId == refreshToken.UserId
+                && r.Revoked == null)
             .ExecuteUpdateAsync(setters => setters
                 .SetProperty(r => r.Revoked, DateTime.UtcNow));
     }
@@ -204,4 +205,7 @@ public class ApplicationDbContext : IdentityDbContext<ApplicationUser>
 }
 
 public record LoginRequest([Required] string Email, [Required] string Password);
-public record RegisterRequest([Required, EmailAddress] string Email, [Required] string Password, [Required] string FullName);
+public record RegisterRequest(
+    [Required, EmailAddress] string Email,
+    [Required] string Password,
+    [Required] string FullName);

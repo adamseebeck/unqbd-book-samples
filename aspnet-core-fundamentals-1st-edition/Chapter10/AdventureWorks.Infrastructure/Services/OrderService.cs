@@ -162,7 +162,8 @@ public class OrderService
 
                 if (source.ProductId != destination.ProductId)
                 {
-                    return Result.Failure("Both items must hold the same product");
+                    return Result.Failure(
+                        "Both items must hold the same product");
                 }
 
                 if (quantity < 1 || source.Quantity < quantity)

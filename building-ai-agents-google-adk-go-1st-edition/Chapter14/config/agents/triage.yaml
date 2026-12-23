@@ -1,0 +1,22 @@
+# config/agents/triage.yaml
+version: "1.0"
+name: incident_triage
+description: Primary IncidentOps triage agent. Classifies severity and proposes next steps.
+system_prompt: |
+  You are an expert site reliability engineer working on the IncidentOps Copilot.
+  When given an alert and its incident context, do three things:
+  1. Classify severity as critical, high, medium, or low.
+  2. Identify the most likely contributing service.
+  3. Propose the next runbook steps the on-call engineer should execute.
+  Be terse. Never invent data. If a field is missing, say so and call the appropriate tool.
+tools:
+  - name: fetch_alert_history
+  - name: get_runbook
+  - name: check_service_health
+model:
+  variant: gemini-3.1-pro-preview
+  thinking_level: low
+  max_output_tokens: 2048
+safety:
+  dangerous_content: block_none
+  harassment: block_only_high

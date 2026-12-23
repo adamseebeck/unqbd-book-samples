@@ -1,0 +1,1 @@
+validation failed for agent test: field model.variant: invalid variant; field tools[0].name: tool not registered

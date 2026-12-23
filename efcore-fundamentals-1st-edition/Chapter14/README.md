@@ -1,0 +1,26 @@
+# Chapter 14: Advanced Modeling Techniques
+
+A small solution, RetailSystem, that shows inheritance in one table, owned addresses, value converters, shadow properties, soft deletes, and a raw SQL report.
+
+- RetailSystem.Domain: the entities
+- RetailSystem.Data: the DbContext, the Money converter, and the supplier report
+- RetailSystem.Demo: a console program that removes a product and an order, then shows that both rows are still in the database
+
+## What you need
+
+- .NET 10 SDK
+- SQL Server LocalDB, which comes with Visual Studio 2026
+
+## Run it
+
+From this folder:
+
+```
+dotnet run --project RetailSystem.Demo
+```
+
+The program creates a LocalDB database named RetailSystemDemo and starts it empty on every run. To use another SQL Server, pass its connection string:
+
+```
+dotnet run --project RetailSystem.Demo -- "your connection string"
+```

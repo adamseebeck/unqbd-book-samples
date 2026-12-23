@@ -1,0 +1,23 @@
+@host = http://localhost:5007
+
+POST {{host}}/api/orders
+Content-Type: application/json
+
+{
+  "customerReference": "PO-1001",
+  "fulfillmentWarehouseCode": "WH001",
+  "lines": [
+    {
+      "sku": "ABC1234",
+      "quantity": 2
+    }
+  ]
+}
+
+###
+
+GET {{host}}/api/orders?status=0
+
+###
+
+GET {{host}}/api/warehouses/WH001/stock/SKU1234

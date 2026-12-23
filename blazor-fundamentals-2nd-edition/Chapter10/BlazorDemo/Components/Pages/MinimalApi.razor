@@ -1,0 +1,27 @@
+@page "/minimal-api"
+@rendermode InteractiveServer
+
+@inject HttpClient Http
+@inject NavigationManager Nav
+
+<h3>Minimal API Call</h3>
+
+<p>@message</p>
+
+<button class="btn btn-primary" @onclick="LoadGreeting">Get Greeting</button>
+
+@code {
+    private string message = string.Empty;
+
+    private async Task LoadGreeting()
+    {
+        var result = await Http.GetFromJsonAsync<Greeting>(
+            Nav.ToAbsoluteUri("/api/greeting/Adam"));
+        message = result?.Message ?? "No response.";
+    }
+
+    public class Greeting
+    {
+        public string Message { get; set; } = string.Empty;
+    }
+}

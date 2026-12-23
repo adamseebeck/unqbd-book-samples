@@ -1,0 +1,24 @@
+@page "/timer"
+@rendermode InteractiveServer
+
+@implements IDisposable
+
+<p>Seconds: @seconds</p>
+
+@code {
+    private int seconds = 0;
+    private System.Timers.Timer? timer;
+
+    protected override void OnInitialized()
+    {
+        timer = new System.Timers.Timer(1000);
+        timer.Elapsed += (s, e) =>
+        {
+            seconds++;
+            InvokeAsync(StateHasChanged);
+        };
+        timer.Start();
+    }
+
+    public void Dispose() => timer?.Dispose();
+}

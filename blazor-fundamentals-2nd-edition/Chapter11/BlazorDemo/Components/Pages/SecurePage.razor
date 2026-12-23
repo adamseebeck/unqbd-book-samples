@@ -1,0 +1,14 @@
+@page "/secure"
+@rendermode InteractiveServer
+@inject FakeAuthService AuthService
+
+<h3>Secure Content</h3>
+
+@if (!AuthService.IsLoggedIn)
+{
+    <p>Please <a href="/login">log in</a> to view this content.</p>
+}
+else
+{
+    <p>Welcome, <strong>@AuthService.CurrentUser</strong>! You now have access to this protected area.</p>
+}

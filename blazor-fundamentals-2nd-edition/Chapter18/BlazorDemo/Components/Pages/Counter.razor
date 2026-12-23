@@ -1,0 +1,9 @@
+@page "/counter"
+@rendermode InteractiveServer
+
+<button @onclick="Increment">@count</button>
+
+@code {
+    private int count;
+    private void Increment() => count++;
+}

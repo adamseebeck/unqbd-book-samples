@@ -1,0 +1,28 @@
+@page "/typed-client"
+
+@inject UserApiClient ApiClient
+
+<h3>Typed Client Example</h3>
+
+@if (users == null)
+{
+    <p>Loading users...</p>
+}
+else
+{
+    <ul>
+        @foreach (var user in users)
+        {
+            <li>@user.Name (@user.Email)</li>
+        }
+    </ul>
+}
+
+@code {
+    private User[]? users;
+
+    protected override async Task OnInitializedAsync()
+    {
+        users = await ApiClient.GetUsersAsync();
+    }
+}

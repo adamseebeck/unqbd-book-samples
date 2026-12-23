@@ -1,0 +1,40 @@
+@page "/catalog/{id:int}"
+
+<h3>Product Detail</h3>
+
+@if (product == null)
+{
+    <p>Product not found.</p>
+}
+else
+{
+    <ProductDetail Name="@product.Name" Price="@product.Price"
+                   @rendermode="InteractiveServer" />
+
+    <PriceChart ProductName="@product.Name"
+                @rendermode="InteractiveWebAssembly" />
+}
+
+@code {
+    [Parameter] public int id { get; set; }
+
+    private Product? product;
+
+    protected override void OnInitialized()
+    {
+        var all = new List<Product>
+        {
+            new() { Id = 1, Name = "Laptop", Price = 999 },
+            new() { Id = 2, Name = "Headphones", Price = 199 },
+            new() { Id = 3, Name = "Monitor", Price = 299 }
+        };
+        product = all.FirstOrDefault(p => p.Id == id);
+    }
+
+    public class Product
+    {
+        public int Id { get; set; }
+        public string Name { get; set; } = string.Empty;
+        public decimal Price { get; set; }
+    }
+}

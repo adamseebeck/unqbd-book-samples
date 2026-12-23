@@ -1,0 +1,10 @@
+@inject CounterService counterService
+
+<button @onclick="Increment">Clicked @counterService.Count times</button>
+
+@code {
+    void Increment()
+    {
+        counterService.Increment();
+    }
+}

@@ -1,0 +1,46 @@
+@page "/advanced"
+@rendermode InteractiveServer
+
+<h1>Advanced Components</h1>
+
+<AlertComponent AlertType="success">
+    <strong>Success!</strong> Your operation completed successfully.
+</AlertComponent>
+
+<AlertComponent AlertType="warning">
+    <strong>Warning!</strong> Please double-check your inputs.
+</AlertComponent>
+
+<CardLayout>
+    <Header>
+        <h4>Profile Summary</h4>
+    </Header>
+    <Body>
+        <p>This section contains the user’s profile details.</p>
+    </Body>
+    <Footer>
+        <button class="btn btn-primary">Edit</button>
+    </Footer>
+</CardLayout>
+
+<CounterParent />
+
+<NotifyParent />
+
+<ErrorBoundary>
+    <ChildContent>
+        <ProblematicComponent />
+    </ChildContent>
+    <ErrorContent>
+        <p>Something went wrong. Please refresh or contact support.</p>
+    </ErrorContent>
+</ErrorBoundary>
+
+<LoggingErrorBoundary>
+    <ChildContent>
+        <ProblematicComponent />
+    </ChildContent>
+    <ErrorContent>
+        <p>Something went wrong. Please refresh or contact support.</p>
+    </ErrorContent>
+</LoggingErrorBoundary>

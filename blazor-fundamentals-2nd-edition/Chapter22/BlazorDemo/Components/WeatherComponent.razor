@@ -1,0 +1,10 @@
+@inject ILogger<WeatherComponent> Logger
+
+<h3>Weather Dashboard</h3>
+
+@code {
+    protected override void OnInitialized()
+    {
+        Logger.LogInformation("WeatherComponent initialized at {Time}", DateTime.Now);
+    }
+}

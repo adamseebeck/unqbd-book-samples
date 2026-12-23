@@ -1,0 +1,44 @@
+@host = http://localhost:5008
+
+POST {{host}}/api/products
+Content-Type: application/json
+
+{
+  "sku": "ABC1234",
+  "name": "Blue widget",
+  "description": "Small and blue",
+  "unitPrice": 19.99
+}
+
+###
+
+GET {{host}}/api/products?searchTerm=widget
+
+###
+
+POST {{host}}/api/warehouses/WH001/stock/ABC1234/adjustments
+Content-Type: application/json
+
+{
+  "quantityChange": 50,
+  "reasonCode": "RECEIPT"
+}
+
+###
+
+GET {{host}}/api/warehouses/WH001/stock
+
+###
+
+POST {{host}}/api/orders
+Content-Type: application/json
+
+{
+  "customerReference": "PO-1001",
+  "lines": [
+    {
+      "sku": "ABC1234",
+      "quantity": 2
+    }
+  ]
+}

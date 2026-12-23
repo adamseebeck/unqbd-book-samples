@@ -1,0 +1,10 @@
+@inject IJSRuntime JS
+
+<button @onclick="ShowAlert">Show Alert</button>
+
+@code {
+    private async Task ShowAlert()
+    {
+        await JS.InvokeVoidAsync("alert", "Hello from Blazor!");
+    }
+}

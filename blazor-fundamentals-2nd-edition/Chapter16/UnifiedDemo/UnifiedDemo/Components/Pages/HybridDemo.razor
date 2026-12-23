@@ -1,0 +1,10 @@
+@page "/hybrid-demo"
+
+<h2>Hybrid Rendering Demo</h2>
+<p>This page mixes static, server, and WebAssembly sections.</p>
+
+<IntroSection />
+
+<LiveCounter @rendermode="InteractiveServer" />
+
+<ClientStats @rendermode="InteractiveWebAssembly" />

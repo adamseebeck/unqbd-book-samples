@@ -1,0 +1,23 @@
+@page "/streaming"
+@attribute [StreamRendering]
+
+<h1>Streaming Rendering</h1>
+
+@if (report is null)
+{
+    <p>Loading the report...</p>
+}
+else
+{
+    <p>@report</p>
+}
+
+@code {
+    private string? report;
+
+    protected override async Task OnInitializedAsync()
+    {
+        await Task.Delay(3000); // stands for a slow data source
+        report = "The report is ready.";
+    }
+}

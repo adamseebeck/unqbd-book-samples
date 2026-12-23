@@ -1,0 +1,29 @@
+@page "/fluent-form"
+@rendermode InteractiveServer
+
+@using FluentValidation
+@inject IValidator<UserModel> Validator
+
+<EditForm Model="user" OnSubmit="HandleSubmit">
+    <InputText @bind-Value="user.Name" />
+    <InputText @bind-Value="user.Email" />
+    <button type="submit">Submit</button>
+</EditForm>
+
+<ul>
+    @foreach (var error in errors)
+    {
+        <li>@error</li>
+    }
+</ul>
+
+@code {
+    private UserModel user = new();
+    private List<string> errors = new();
+
+    private void HandleSubmit()
+    {
+        var result = Validator.Validate(user);
+        errors = result.Errors.Select(e => e.ErrorMessage).ToList();
+    }
+}

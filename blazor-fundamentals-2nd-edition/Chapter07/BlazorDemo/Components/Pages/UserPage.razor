@@ -1,0 +1,20 @@
+@page "/user/{Username}"
+@rendermode InteractiveServer
+@inject NavigationManager Navigation
+
+<h3>Hello, @Username!</h3>
+
+@if (!string.IsNullOrEmpty(Username))
+{
+    <button class="btn btn-primary" @onclick="GoHome">Go Home</button>
+}
+
+@code {
+    [Parameter]
+    public string Username { get; set; } = string.Empty;
+
+    void GoHome()
+    {
+        Navigation.NavigateTo("/");
+    }
+}

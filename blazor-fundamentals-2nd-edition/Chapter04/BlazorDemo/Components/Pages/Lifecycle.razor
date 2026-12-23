@@ -1,0 +1,19 @@
+@page "/lifecycle"
+@rendermode InteractiveServer
+
+<h3>Component Lifecycle</h3>
+
+@code {
+    protected override void OnInitialized()
+    {
+        Console.WriteLine("The component has been initialized.");
+    }
+
+    protected override void OnAfterRender(bool firstRender)
+    {
+        if (firstRender)
+        {
+            Console.WriteLine("The component rendered for the first time.");
+        }
+    }
+}

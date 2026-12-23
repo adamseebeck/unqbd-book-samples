@@ -1,0 +1,11 @@
+@inject IJSRuntime JS
+@rendermode InteractiveServer
+
+<button class="btn btn-primary" @onclick="ShowAlert">Show Alert</button>
+
+@code {
+    private async Task ShowAlert()
+    {
+        await JS.InvokeVoidAsync("showAlert", "Hello from Blazor!");
+    }
+}

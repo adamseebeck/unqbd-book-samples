@@ -1,0 +1,33 @@
+@page "/login"
+@rendermode InteractiveServer
+@inject FakeAuthService AuthService
+@inject NavigationManager Nav
+
+<h3>Login</h3>
+
+@if (!AuthService.IsLoggedIn)
+{
+    <input @bind="username" placeholder="Enter your username" class="form-control" />
+    <button class="btn btn-success mt-2" @onclick="HandleLogin">Login</button>
+}
+else
+{
+    <p>You are already logged in as <strong>@AuthService.CurrentUser</strong>.</p>
+    <button class="btn btn-danger" @onclick="HandleLogout">Logout</button>
+}
+
+@code {
+    private string username = string.Empty;
+
+    private void HandleLogin()
+    {
+        AuthService.Login(username);
+        Nav.NavigateTo("/secure");
+    }
+
+    private void HandleLogout()
+    {
+        AuthService.Logout();
+        Nav.NavigateTo("/");
+    }
+}

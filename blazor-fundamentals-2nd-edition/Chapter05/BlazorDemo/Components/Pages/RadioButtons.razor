@@ -1,0 +1,13 @@
+@page "/radio-buttons"
+@rendermode InteractiveServer
+
+<InputRadioGroup @bind-Value="favoriteColor">
+    <InputRadio Value="@("Red")" /> Red
+    <InputRadio Value="@("Blue")" /> Blue
+</InputRadioGroup>
+
+<p>You selected: @favoriteColor</p>
+
+@code {
+    private string favoriteColor = string.Empty;
+}

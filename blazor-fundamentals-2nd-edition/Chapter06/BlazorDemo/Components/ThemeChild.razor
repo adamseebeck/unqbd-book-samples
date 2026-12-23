@@ -1,0 +1,6 @@
+<!-- ThemeChild.razor -->
+<p style="color:@ThemeColor">This text inherits the theme color.</p>
+
+@code {
+    [CascadingParameter] public string ThemeColor { get; set; } = "black";
+}

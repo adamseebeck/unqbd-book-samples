@@ -1,0 +1,9 @@
+@page "/greet"
+@page "/greet/{name}"
+
+<h3>Hello, @(name ?? "Guest")!</h3>
+
+@code {
+    [Parameter]
+    public string? name { get; set; }
+}

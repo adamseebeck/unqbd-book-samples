@@ -1,0 +1,46 @@
+@page "/users"
+@inject HttpClient Http
+
+<h3>User List</h3>
+
+@if (users == null)
+{
+    <p>Loading users...</p>
+}
+else if (users.Length == 0)
+{
+    <p>No users found.</p>
+}
+else
+{
+    <ul>
+        @foreach (var user in users)
+        {
+            <li><strong>@user.Name</strong> - @user.Email</li>
+        }
+    </ul>
+}
+
+@code {
+    private User[]? users;
+
+    protected override async Task OnInitializedAsync()
+    {
+        try
+        {
+            users = await Http.GetFromJsonAsync<User[]>(
+                "https://jsonplaceholder.typicode.com/users");
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine($"Error fetching users: {ex.Message}");
+            users = [];
+        }
+    }
+
+    public class User
+    {
+        public string Name { get; set; } = string.Empty;
+        public string Email { get; set; } = string.Empty;
+    }
+}

@@ -1,0 +1,8 @@
+<input class="form-control mb-2" @bind="text" placeholder="Your feedback" />
+<button class="btn btn-primary" @onclick="() => sent = text">Send</button>
+<p>@(sent is null ? "" : $"Thank you. You wrote: {sent}")</p>
+
+@code {
+    private string? text;
+    private string? sent;
+}

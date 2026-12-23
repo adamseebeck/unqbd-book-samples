@@ -1,0 +1,10 @@
+@page "/log"
+
+@code {
+    [Inject] private LoggingService Logger { get; set; } = default!;
+
+    protected override void OnInitialized()
+    {
+        Logger.Log("Component initialized.");
+    }
+}

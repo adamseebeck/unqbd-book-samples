@@ -1,0 +1,18 @@
+@page "/notifications"
+@rendermode InteractiveServer
+
+<h1>Notifications</h1>
+
+@if (showSuccess)
+{
+    <Notification Type="success" OnDismiss="() => showSuccess = false"><strong>Saved.</strong> Your changes are stored.</Notification>
+}
+@if (showError)
+{
+    <Notification Type="danger" OnDismiss="() => showError = false"><strong>Error.</strong> The file was not found.</Notification>
+}
+
+@code {
+    private bool showSuccess = true;
+    private bool showError = true;
+}

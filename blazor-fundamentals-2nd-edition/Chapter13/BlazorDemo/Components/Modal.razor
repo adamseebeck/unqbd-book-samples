@@ -1,0 +1,16 @@
+<div class="modal-background" @onclick="Close">
+    <div class="modal-content" @onclick:stopPropagation>
+        @ChildContent
+        <button class="btn btn-sm btn-danger mt-2" @onclick="Close">Close</button>
+    </div>
+</div>
+
+@code {
+    [Parameter] public RenderFragment? ChildContent { get; set; }
+    [Parameter] public EventCallback OnClose { get; set; }
+
+    private async Task Close()
+    {
+        await OnClose.InvokeAsync();
+    }
+}

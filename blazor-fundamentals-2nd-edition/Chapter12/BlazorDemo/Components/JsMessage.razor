@@ -1,0 +1,28 @@
+@inject IJSRuntime JS
+@rendermode InteractiveServer
+@implements IDisposable
+
+<h3>@message</h3>
+
+@code {
+    private DotNetObjectReference<JsMessage>? selfReference;
+    private string message = string.Empty;
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (firstRender)
+        {
+            selfReference = DotNetObjectReference.Create(this);
+            await JS.InvokeVoidAsync("sendMessageToBlazor", selfReference);
+        }
+    }
+
+    [JSInvokable]
+    public void UpdateMessage(string newMessage)
+    {
+        message = newMessage;
+        StateHasChanged();
+    }
+
+    public void Dispose() => selfReference?.Dispose();
+}

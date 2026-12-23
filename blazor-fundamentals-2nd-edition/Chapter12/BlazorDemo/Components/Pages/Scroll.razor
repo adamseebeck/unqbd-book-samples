@@ -1,0 +1,14 @@
+@page "/scroll"
+@rendermode InteractiveServer
+@inject IJSRuntime JS
+
+<div style="height: 1500px;">Scroll down to find the button.</div>
+
+<button class="btn btn-primary" @onclick="ScrollToTop">Scroll to Top</button>
+
+@code {
+    private async Task ScrollToTop()
+    {
+        await JS.InvokeVoidAsync("scrollToTop");
+    }
+}

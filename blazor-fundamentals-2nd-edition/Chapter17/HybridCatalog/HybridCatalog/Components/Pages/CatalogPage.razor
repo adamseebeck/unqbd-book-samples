@@ -1,0 +1,30 @@
+@page "/catalog"
+
+<h3>Product Catalog</h3>
+
+<ul>
+@foreach (var item in products)
+{
+    <li>
+        <NavLink class="nav-link" href="@($"/catalog/{item.Id}")">
+            @item.Name
+        </NavLink>
+    </li>
+}
+</ul>
+
+@code {
+    private List<Product> products = new()
+    {
+        new() { Id = 1, Name = "Laptop", Price = 999 },
+        new() { Id = 2, Name = "Headphones", Price = 199 },
+        new() { Id = 3, Name = "Monitor", Price = 299 }
+    };
+
+    public class Product
+    {
+        public int Id { get; set; }
+        public string Name { get; set; } = string.Empty;
+        public decimal Price { get; set; }
+    }
+}

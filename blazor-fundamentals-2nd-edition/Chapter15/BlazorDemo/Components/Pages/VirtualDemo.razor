@@ -1,0 +1,19 @@
+@page "/virtual"
+@rendermode InteractiveServer
+
+<Virtualize Items="@largeDataset" Context="item">
+    <div>@item.Name</div>
+</Virtualize>
+
+@code {
+    private List<Item> largeDataset = [];
+
+    protected override void OnInitialized()
+    {
+        largeDataset = Enumerable.Range(1, 10000)
+            .Select(i => new Item { Name = $"Item {i}" })
+            .ToList();
+    }
+
+    class Item { public string Name { get; set; } = string.Empty; }
+}

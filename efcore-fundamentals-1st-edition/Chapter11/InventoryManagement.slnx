@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="InventoryManagement.API/InventoryManagement.API.csproj" />
+  <Project Path="InventoryManagement.Application/InventoryManagement.Application.csproj" />
+  <Project Path="InventoryManagement.Data/InventoryManagement.Data.csproj" />
+  <Project Path="InventoryManagement.Domain/InventoryManagement.Domain.csproj" />
+</Solution>

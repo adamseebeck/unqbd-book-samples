@@ -1,0 +1,12 @@
+<div class="alert alert-@Type d-flex justify-content-between">
+    <div>@ChildContent</div>
+    <button class="btn btn-sm btn-outline-secondary" @onclick="Dismiss">Dismiss</button>
+</div>
+
+@code {
+    [Parameter] public RenderFragment? ChildContent { get; set; }
+    [Parameter] public string Type { get; set; } = "success";
+    [Parameter] public EventCallback OnDismiss { get; set; }
+
+    private async Task Dismiss() => await OnDismiss.InvokeAsync();
+}

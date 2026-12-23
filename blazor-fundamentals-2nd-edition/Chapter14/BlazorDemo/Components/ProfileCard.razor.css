@@ -1,0 +1,23 @@
+.profile-card {
+    gap: 1rem;
+    padding: 1rem;
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    background-color: #ffffff;
+}
+
+.profile-card:hover {
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+.profile-card img {
+    width: 64px;
+    height: 64px;
+}
+
+@media (max-width: 600px) {
+    .profile-card {
+        flex-direction: column;
+        font-size: 0.9rem;
+    }
+}

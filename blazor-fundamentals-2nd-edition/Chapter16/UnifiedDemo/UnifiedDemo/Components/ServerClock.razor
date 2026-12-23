@@ -1,0 +1,12 @@
+@implements IDisposable
+
+<p>Server time: @DateTime.Now.ToLongTimeString()</p>
+
+@code {
+    private System.Threading.Timer? timer;
+
+    protected override void OnInitialized() =>
+        timer = new System.Threading.Timer(_ => InvokeAsync(StateHasChanged), null, 1000, 1000);
+
+    public void Dispose() => timer?.Dispose();
+}

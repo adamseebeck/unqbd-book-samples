@@ -1,0 +1,24 @@
+@page "/validated-form"
+@rendermode InteractiveServer
+
+<EditForm Model="user" OnValidSubmit="HandleValidSubmit" FormName="validatedForm">
+    <DataAnnotationsValidator />
+    <ValidationSummary />
+
+    <InputText id="name" @bind-Value="user.Name" />
+    <ValidationMessage For="@(() => user.Name)" />
+
+    <InputText id="email" @bind-Value="user.Email" />
+    <ValidationMessage For="@(() => user.Email)" />
+
+    <button type="submit">Submit</button>
+</EditForm>
+
+@code {
+    private UserModel user = new();
+
+    void HandleValidSubmit()
+    {
+        Console.WriteLine($"Submitted: {user.Name}");
+    }
+}

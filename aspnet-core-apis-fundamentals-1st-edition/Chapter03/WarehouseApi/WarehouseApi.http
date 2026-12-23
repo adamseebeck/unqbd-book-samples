@@ -1,0 +1,7 @@
+@host = http://localhost:5003
+
+GET {{host}}/api/inventory/SKU-001?warehouseCode=WH-01
+
+###
+
+GET {{host}}/api/health/config

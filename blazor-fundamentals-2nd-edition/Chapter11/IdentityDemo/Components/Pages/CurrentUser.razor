@@ -1,0 +1,22 @@
+@page "/current-user"
+
+@inject AuthenticationStateProvider AuthStateProvider
+
+@code {
+    protected override async Task OnInitializedAsync()
+    {
+        var authState = await AuthStateProvider.GetAuthenticationStateAsync();
+        var user = authState.User;
+
+        if (user.Identity?.IsAuthenticated == true)
+        {
+            Console.WriteLine($"User: {user.Identity.Name}");
+        }
+        else
+        {
+            Console.WriteLine("User is not authenticated.");
+        }
+    }
+}
+
+<p>The app’s console window shows who is signed in.</p>

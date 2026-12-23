@@ -1,0 +1,21 @@
+@page "/modal"
+@rendermode InteractiveServer
+
+<h3>Modal Demo</h3>
+
+<button class="btn btn-primary" @onclick="ShowModal">Open Modal</button>
+
+@if (isOpen)
+{
+    <Modal OnClose="HideModal">
+        <h4>This is modal content!</h4>
+        <p>You can place any custom markup here.</p>
+    </Modal>
+}
+
+@code {
+    private bool isOpen = false;
+
+    private void ShowModal() => isOpen = true;
+    private void HideModal() => isOpen = false;
+}

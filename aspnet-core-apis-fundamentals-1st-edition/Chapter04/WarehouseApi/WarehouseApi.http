@@ -1,0 +1,27 @@
+@host = http://localhost:5004
+
+GET {{host}}/products
+
+###
+
+GET {{host}}/products/SKU-001
+
+###
+
+GET {{host}}/warehouses/WH-01/stock/SKU-001
+
+###
+
+POST {{host}}/inventory/adjustments
+Content-Type: application/json
+
+{
+  "sku": "SKU-001",
+  "warehouseCode": "WH-01",
+  "quantity": -5,
+  "reasonCode": "DAMAGE"
+}
+
+###
+
+GET {{host}}/health

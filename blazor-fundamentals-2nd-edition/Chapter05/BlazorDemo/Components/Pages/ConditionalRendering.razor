@@ -1,0 +1,14 @@
+@page "/conditional"
+
+@if (isLoggedIn)
+{
+    <p>Welcome back!</p>
+}
+else
+{
+    <p>Please log in.</p>
+}
+
+@code {
+    bool isLoggedIn = true;
+}

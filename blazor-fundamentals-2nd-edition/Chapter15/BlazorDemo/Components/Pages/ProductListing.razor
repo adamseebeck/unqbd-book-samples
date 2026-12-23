@@ -1,0 +1,26 @@
+@page "/product-listing"
+@rendermode InteractiveServer
+
+<h1>Product Listing</h1>
+
+<button class="btn btn-primary mb-3" @onclick="LoadMore">Load More Products</button>
+<span>@products.Count products</span>
+
+<Virtualize Items="@products" Context="product" ItemSize="50" OverscanCount="5">
+    <div class="listing-item">@product</div>
+</Virtualize>
+
+@code {
+    private List<string> products = Enumerable.Range(1, 5000).Select(i => $"Product {i}").ToList();
+    private bool shouldUpdate;
+
+    protected override bool ShouldRender() => shouldUpdate;
+
+    protected override void OnAfterRender(bool firstRender) => shouldUpdate = false;
+
+    private void LoadMore()
+    {
+        products.AddRange(Enumerable.Range(products.Count + 1, 1000).Select(i => $"Product {i}"));
+        shouldUpdate = true;
+    }
+}

@@ -1,0 +1,12 @@
+<!-- CounterComponent.razor -->
+<h4>Current count: @count</h4>
+
+@code {
+    private int count;
+
+    public void IncrementCount()
+    {
+        count++;
+        StateHasChanged();
+    }
+}

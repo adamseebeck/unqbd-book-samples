@@ -1,0 +1,12 @@
+@page "/loops"
+
+<ul>
+@foreach (var fruit in fruits)
+{
+    <li>@fruit</li>
+}
+</ul>
+
+@code {
+    string[] fruits = { "Apple", "Banana", "Cherry" };
+}

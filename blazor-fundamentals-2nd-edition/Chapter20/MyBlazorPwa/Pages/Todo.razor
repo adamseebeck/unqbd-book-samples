@@ -1,0 +1,39 @@
+@page "/todo"
+@inject IJSRuntime JS
+
+<h3>Offline To-Do List</h3>
+
+<div class="input-group mb-2">
+    <input class="form-control" @bind="newItem" placeholder="Add a new task" />
+    <button class="btn btn-primary" @onclick="AddTask">Add</button>
+</div>
+
+<ul class="list-group">
+    @foreach (var item in items)
+    {
+        <li class="list-group-item">@item</li>
+    }
+</ul>
+
+@code {
+    private string newItem = string.Empty;
+    private List<string> items = new();
+
+    protected override async Task OnInitializedAsync()
+    {
+        var stored = await JS.InvokeAsync<string>("localStorage.getItem", "todo");
+        if (!string.IsNullOrEmpty(stored))
+        {
+            items = System.Text.Json.JsonSerializer.Deserialize<List<string>>(stored)!;
+        }
+    }
+
+    private async Task AddTask()
+    {
+        if (string.IsNullOrWhiteSpace(newItem)) return;
+        items.Add(newItem);
+        newItem = string.Empty;
+        await JS.InvokeVoidAsync("localStorage.setItem", "todo",
+            System.Text.Json.JsonSerializer.Serialize(items));
+    }
+}

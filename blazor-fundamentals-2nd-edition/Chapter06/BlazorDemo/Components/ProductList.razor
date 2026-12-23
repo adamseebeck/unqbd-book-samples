@@ -1,0 +1,7 @@
+@inject CartService CartService
+
+<h3>Available Products</h3>
+
+<button class="btn btn-outline-primary" @onclick='() => CartService.AddItem("Apple")'>Add Apple</button>
+<button class="btn btn-outline-primary" @onclick='() => CartService.AddItem("Banana")'>Add Banana</button>
+<button class="btn btn-outline-primary" @onclick='() => CartService.AddItem("Orange")'>Add Orange</button>

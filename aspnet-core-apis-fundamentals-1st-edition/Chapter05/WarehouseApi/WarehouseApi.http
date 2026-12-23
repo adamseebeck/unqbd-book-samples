@@ -1,0 +1,27 @@
+@host = http://localhost:5005
+
+POST {{host}}/api/products
+Content-Type: application/json
+
+{
+  "sku": "ABC1234",
+  "name": "Blue widget",
+  "description": "Small and blue",
+  "unitPrice": 19.99
+}
+
+###
+
+GET {{host}}/api/products/ABC1234
+
+###
+
+GET {{host}}/api/products?searchTerm=widget&page=1
+
+###
+
+GET {{host}}/api/products/abc-1
+
+###
+
+GET {{host}}/api/warehouses/1

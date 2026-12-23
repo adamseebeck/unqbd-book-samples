@@ -1,0 +1,16 @@
+@inject IJSRuntime JS
+@rendermode InteractiveServer
+
+<button class="btn btn-primary" @onclick="Ask">Enter Your Name</button>
+<p>@userName</p>
+
+@code {
+    private string? userName;
+
+    private async Task Ask() => userName = await GetUserNameAsync();
+
+    private async Task<string?> GetUserNameAsync()
+    {
+        return await JS.InvokeAsync<string>("prompt", "Enter your name:");
+    }
+}

@@ -1,0 +1,23 @@
+@inject FavoritesService Favorites
+
+<p><strong>@Name</strong></p>
+
+<button class="btn btn-outline-primary" @onclick="ToggleDetails">
+    @(showDetails ? "Hide Details" : "Show Details")
+</button>
+
+<button class="btn btn-outline-secondary" @onclick="() => Favorites.Add(Name)">Add to Favorites</button>
+
+@if (showDetails)
+{
+    <p>Price: @Price.ToString("C")</p>
+}
+
+@code {
+    [Parameter] public string Name { get; set; } = string.Empty;
+    [Parameter] public decimal Price { get; set; }
+
+    private bool showDetails;
+
+    private void ToggleDetails() => showDetails = !showDetails;
+}

@@ -1,0 +1,23 @@
+@page "/weather"
+@rendermode InteractiveServer
+@inject WeatherService WeatherService
+
+<h3>Today's Weather</h3>
+
+<p>The forecast is: <strong>@forecast</strong></p>
+
+<button class="btn btn-primary" @onclick="GetNewForecast">Get New Forecast</button>
+
+@code {
+    private string forecast = string.Empty;
+
+    protected override void OnInitialized()
+    {
+        forecast = WeatherService.GetForecast();
+    }
+
+    private void GetNewForecast()
+    {
+        forecast = WeatherService.GetForecast();
+    }
+}

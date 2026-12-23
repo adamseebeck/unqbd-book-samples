@@ -1,0 +1,14 @@
+@page "/add-user"
+@rendermode InteractiveServer
+
+@inject HttpClient Http
+
+<button @onclick="CreateUser">Add User</button>
+
+@code {
+    async Task CreateUser()
+    {
+        var newUser = new User { Name = "Jane Doe", Email = "jane@example.com" };
+        await Http.PostAsJsonAsync("https://jsonplaceholder.typicode.com/users", newUser);
+    }
+}

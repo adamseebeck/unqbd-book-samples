@@ -1,0 +1,14 @@
+<CounterComponent @ref="counterRef" />
+
+<button class="btn btn-secondary mt-2" @onclick="IncrementChildCounter">
+    Increment Child Counter
+</button>
+
+@code {
+    private CounterComponent? counterRef;
+
+    private void IncrementChildCounter()
+    {
+        counterRef?.IncrementCount();
+    }
+}

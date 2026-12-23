@@ -24,7 +24,7 @@ public class ProductService : IProductService
             .Where(p => string.IsNullOrEmpty(query)
                 || p.Name.Contains(query, StringComparison.OrdinalIgnoreCase))
             .OrderBy(p => p.Id)
-            .Skip((page - 1) * pageSize)
+            .Skip((int)Math.Min((page - 1L) * pageSize, int.MaxValue))
             .Take(pageSize)
             .ToList();
 
@@ -41,13 +41,19 @@ public class ProductService : IProductService
 
     public Task UpdateAsync(int id, UpdateProductRequest request)
     {
-        if (Products.TryGetValue(id, out var product))
+        // If another request changed the product in between, read it again and retry
+        while (Products.TryGetValue(id, out var product))
         {
-            Products[id] = product with
+            var updated = product with
             {
                 Name = request.Name ?? product.Name,
                 Price = request.Price ?? product.Price
             };
+
+            if (Products.TryUpdate(id, updated, product))
+            {
+                break;
+            }
         }
 
         return Task.CompletedTask;

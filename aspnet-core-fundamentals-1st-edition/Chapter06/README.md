@@ -21,6 +21,8 @@ Pages to try:
 - /Orders/Details/2 (Completed; the Process Refund button needs a user in the Admin role)
 - /Admin/Users
 
+The Cart link in the menu has no page yet. The chapter builds only the component.
+
 ## Before you use this code elsewhere
 
 There is no sign-in. Anyone who can reach the application can edit products and open or cancel orders, and the Admin area is open too. Chapters 8 and 9 cover sign-in and authorization.

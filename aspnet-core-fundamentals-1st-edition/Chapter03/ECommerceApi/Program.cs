@@ -213,6 +213,7 @@ public class DomainExceptionMiddleware : IMiddleware
         await _problemDetailsService.TryWriteAsync(new ProblemDetailsContext
         {
             HttpContext = context,
+            Exception = exception,
             ProblemDetails = new ProblemDetails
             {
                 Title = title,

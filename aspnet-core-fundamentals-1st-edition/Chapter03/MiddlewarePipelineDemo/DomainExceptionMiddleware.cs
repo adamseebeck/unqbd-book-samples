@@ -21,6 +21,7 @@ public class DomainExceptionMiddleware : IMiddleware
             await _problemDetailsService.TryWriteAsync(new ProblemDetailsContext
             {
                 HttpContext = context,
+                Exception = ex,
                 ProblemDetails = new ProblemDetails
                 {
                     Title = "Validation Error",
@@ -36,6 +37,7 @@ public class DomainExceptionMiddleware : IMiddleware
             await _problemDetailsService.TryWriteAsync(new ProblemDetailsContext
             {
                 HttpContext = context,
+                Exception = ex,
                 ProblemDetails = new ProblemDetails
                 {
                     Title = "Resource Not Found",

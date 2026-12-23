@@ -18,7 +18,7 @@ public class DomainExceptionMiddleware : IMiddleware
         catch (ValidationException ex)
         {
             context.Response.StatusCode = StatusCodes.Status400BadRequest;
-            await _problemDetailsService.WriteAsync(new ProblemDetailsContext
+            await _problemDetailsService.TryWriteAsync(new ProblemDetailsContext
             {
                 HttpContext = context,
                 ProblemDetails = new ProblemDetails
@@ -33,7 +33,7 @@ public class DomainExceptionMiddleware : IMiddleware
         catch (NotFoundException ex)
         {
             context.Response.StatusCode = StatusCodes.Status404NotFound;
-            await _problemDetailsService.WriteAsync(new ProblemDetailsContext
+            await _problemDetailsService.TryWriteAsync(new ProblemDetailsContext
             {
                 HttpContext = context,
                 ProblemDetails = new ProblemDetails

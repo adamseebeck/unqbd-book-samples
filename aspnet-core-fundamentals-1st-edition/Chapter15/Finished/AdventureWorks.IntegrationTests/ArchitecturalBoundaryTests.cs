@@ -26,7 +26,10 @@ public class ArchitecturalBoundaryTests
         // Act
         var result = Types.InAssembly(webAssembly)
             .That().ResideInNamespace("AdventureWorks.Web.Controllers")
-            .ShouldNot().HaveDependencyOn(typeof(OrderRepository).Namespace)
+            .ShouldNot().HaveDependencyOnAny(
+                typeof(OrderRepository).Namespace,
+                typeof(AdventureWorksDbContext).FullName,
+                typeof(IOrderRepository).FullName)
             .GetResult();
 
         // Assert

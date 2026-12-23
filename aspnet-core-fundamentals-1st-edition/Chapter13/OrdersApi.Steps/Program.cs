@@ -72,7 +72,7 @@ app.UseExceptionHandler(exceptionHandlerApp =>
             _ => StatusCodes.Status500InternalServerError
         };
 
-        await problemDetailsService.WriteAsync(new ProblemDetailsContext
+        var written = await problemDetailsService.TryWriteAsync(new ProblemDetailsContext
         {
             HttpContext = context,
             ProblemDetails = new ProblemDetails
@@ -82,6 +82,10 @@ app.UseExceptionHandler(exceptionHandlerApp =>
                 Status = context.Response.StatusCode
             }
         });
+
+        // The client accepts only another format, such as CSV
+        if (!written)
+            await context.Response.WriteAsync("An error occurred");
     });
 });
 

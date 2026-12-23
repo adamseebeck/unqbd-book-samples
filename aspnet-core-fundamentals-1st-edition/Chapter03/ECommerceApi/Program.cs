@@ -209,7 +209,8 @@ public class DomainExceptionMiddleware : IMiddleware
     {
         context.Response.StatusCode = statusCode;
 
-        await _problemDetailsService.WriteAsync(new ProblemDetailsContext
+        // WriteAsync throws if the client accepts only XML, for example
+        await _problemDetailsService.TryWriteAsync(new ProblemDetailsContext
         {
             HttpContext = context,
             ProblemDetails = new ProblemDetails

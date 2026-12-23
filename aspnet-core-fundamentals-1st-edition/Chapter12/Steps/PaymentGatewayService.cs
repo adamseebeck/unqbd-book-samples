@@ -18,7 +18,7 @@ public class PaymentGatewayService
 
     public async Task<PaymentResult> ProcessPaymentAsync(PaymentRequest request)
     {
-        var response = await _pipeline.ExecuteAsync(
+        using var response = await _pipeline.ExecuteAsync(
             async token =>
             {
                 using var message = new HttpRequestMessage(

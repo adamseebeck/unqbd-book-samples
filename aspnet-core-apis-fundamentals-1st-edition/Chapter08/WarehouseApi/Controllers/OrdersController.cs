@@ -1,3 +1,4 @@
+using System.ComponentModel.DataAnnotations;
 using Microsoft.AspNetCore.Mvc;
 using WarehouseApi.Contracts;
 using WarehouseApi.Services;
@@ -18,8 +19,8 @@ public class OrdersController : ControllerBase
     [HttpGet]
     public async Task<ActionResult<IEnumerable<OrderResponse>>> GetList(
         [FromQuery] OrderStatus? status,
-        [FromQuery] int page = 1,
-        [FromQuery] int pageSize = 10,
+        [FromQuery, Range(1, 100000)] int page = 1,
+        [FromQuery, Range(1, 100)] int pageSize = 10,
         CancellationToken cancellationToken = default)
     {
         var orders = await _orderService.GetOrdersAsync(status, page, pageSize, cancellationToken);

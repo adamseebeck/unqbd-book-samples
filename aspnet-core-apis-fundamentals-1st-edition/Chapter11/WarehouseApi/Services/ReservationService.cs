@@ -23,7 +23,7 @@ public class ReservationService : IReservationService
         CancellationToken cancellationToken)
     {
         // Validation outside transaction
-        // The row version of this tracked entity protects every check below
+        // The row version of this tracked entity protects the stock check below
         var stockItem = await _context.StockItems
             .Include(s => s.Product)
             .Include(s => s.Warehouse)
@@ -110,7 +110,8 @@ public class ReservationService : IReservationService
                 CorrelationId = _correlationContext.CorrelationId
             });
 
-            // Fail the save if another request changed a line of this order
+            // Fail the save if another request changed the status or a line of this order
+            _context.Entry(order).Property(o => o.Status).IsModified = true;
             foreach (var line in order.Lines)
             {
                 _context.Entry(line)
@@ -177,7 +178,7 @@ public class ReservationService : IReservationService
 
                 _logger.LogWarning("Concurrency conflict, retrying...");
                 _context.ChangeTracker.Clear();
-                await Task.Delay(delay, cancellationToken);
+                await Task.Delay(delay * (0.5 + Random.Shared.NextDouble()), cancellationToken);
                 delay = TimeSpan.FromMilliseconds(delay.TotalMilliseconds * 2);
             }
             catch (Exception ex) when (ex.GetBaseException() is SqlException { Number: 1205 })
@@ -193,7 +194,7 @@ public class ReservationService : IReservationService
 
                 _logger.LogWarning("Deadlock detected, retrying...");
                 _context.ChangeTracker.Clear();
-                await Task.Delay(delay, cancellationToken);
+                await Task.Delay(delay * (0.5 + Random.Shared.NextDouble()), cancellationToken);
                 delay = TimeSpan.FromMilliseconds(delay.TotalMilliseconds * 2);
             }
         }

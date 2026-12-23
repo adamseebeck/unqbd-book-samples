@@ -176,6 +176,7 @@ public class OrderService : IOrderService
                 if (stockItem != null)
                 {
                     stockItem.Reserved -= line.ReservedQuantity;
+                    line.ReservedQuantity = 0;
                 }
             }
         }

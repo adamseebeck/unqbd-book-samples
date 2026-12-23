@@ -47,7 +47,7 @@ public class ProductsController : ControllerBase
                 Sku = request.Sku,
                 Name = request.Name,
                 Description = request.Description,
-                UnitPrice = request.UnitPrice,
+                UnitPrice = decimal.Round(request.UnitPrice, 2, MidpointRounding.AwayFromZero),
                 IsActive = true
             }, cancellationToken);
 
@@ -73,7 +73,7 @@ public class ProductsController : ControllerBase
 
         product.Name = request.Name;
         product.Description = request.Description;
-        product.UnitPrice = request.UnitPrice;
+        product.UnitPrice = decimal.Round(request.UnitPrice, 2, MidpointRounding.AwayFromZero);
         await _productService.UpdateAsync(product, cancellationToken);
 
         return Ok(product.ToDto());

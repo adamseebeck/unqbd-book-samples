@@ -58,7 +58,7 @@ public record PaginationParameters(int PageNumber = 1, int PageSize = 10)
 {
     public int Skip => (PageNumber - 1) * PageSize;
     public int Take => PageSize;
-    public bool IsValid => PageNumber > 0 && PageSize > 0 && PageSize <= 100;
+    public bool IsValid => PageNumber is > 0 and <= 100000 && PageSize is > 0 and <= 100;
 }
 
 public record StockFilterParameters(
@@ -178,7 +178,7 @@ public class InventoryService : IInventoryService
             if (!_stock.TryGetValue(key, out var item))
                 return Task.FromResult(new StockAdjustmentResult(false, null, "Stock item not found", false, 404));
 
-            if (item.OnHand + quantityChange < 0)
+            if (item.OnHand + quantityChange < item.Reserved)
                 return Task.FromResult(new StockAdjustmentResult(false, null, "Insufficient stock", false, 409));
 
             var updated = item with { OnHand = item.OnHand + quantityChange };

@@ -38,7 +38,8 @@ public class EfOrderService : IOrderService
         // Undo every reservation if a later line fails
         await using var transaction = await _context.Database.BeginTransactionAsync(cancellationToken);
 
-        foreach (var line in order.Lines)
+        // The same product order in every request prevents deadlocks
+        foreach (var line in order.Lines.OrderBy(l => l.ProductSku))
         {
             if (line.RequestedQuantity <= 0)
             {

@@ -5,7 +5,7 @@ namespace WarehouseApi.RoutingConstraints;
 
 public class SkuRouteConstraint : IRouteConstraint
 {
-    private static readonly Regex SkuPattern = new Regex(@"^[A-Z]{3}\d{4}$", RegexOptions.Compiled);
+    public static readonly Regex SkuPattern = new Regex(@"^[A-Z]{3}\d{4}$", RegexOptions.Compiled);
 
     public bool Match(
         HttpContext? httpContext,

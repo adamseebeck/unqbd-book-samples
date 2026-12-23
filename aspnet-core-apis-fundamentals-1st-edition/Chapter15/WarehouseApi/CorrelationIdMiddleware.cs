@@ -47,7 +47,7 @@ public class CorrelationIdMiddleware
             var id = headerValue.ToString();
 
             if (id.Length <= MaxCorrelationIdLength &&
-                id.All(c => char.IsLetterOrDigit(c) || c == '-' || c == '_'))
+                id.All(c => char.IsAsciiLetterOrDigit(c) || c == '-' || c == '_'))
             {
                 return id;
             }

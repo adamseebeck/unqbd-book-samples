@@ -54,10 +54,10 @@ public class InventoryService : IInventoryService
         return Task.FromResult<IReadOnlyList<ProductSummary>>(query.ToList());
     }
 
-    public Task<ProductSummary> CreateProductAsync(ProductSummary product, CancellationToken cancellationToken = default)
+    public Task<ProductSummary?> CreateProductAsync(ProductSummary product, CancellationToken cancellationToken = default)
     {
-        _products[product.Sku] = product;
-        return Task.FromResult(product);
+        // Null means that the SKU already exists
+        return Task.FromResult(_products.TryAdd(product.Sku, product) ? product : null);
     }
 
     public Task<ProductSummary?> UpdateProductAsync(string sku, ProductSummary product, CancellationToken cancellationToken = default)
@@ -86,7 +86,7 @@ public class InventoryService : IInventoryService
                 return Task.FromResult(false);
 
             var newOnHand = current.OnHand + request.Quantity;
-            if (newOnHand < 0) return Task.FromResult(false);
+            if (newOnHand < current.Reserved) return Task.FromResult(false);
 
             _stock[(request.WarehouseCode, request.Sku)] = current with
             {

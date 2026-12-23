@@ -25,7 +25,7 @@ public class ExceptionHandlingMiddleware
         {
             await _next(context);
         }
-        catch (Exception ex)
+        catch (Exception ex) when (ex is not BadHttpRequestException)
         {
             await HandleExceptionAsync(context, ex);
         }

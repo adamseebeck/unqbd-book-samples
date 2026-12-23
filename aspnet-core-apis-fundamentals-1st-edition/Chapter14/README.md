@@ -13,4 +13,4 @@ The .NET 10 SDK, or Visual Studio 2026 (version 18.0 or later) with the ASP.NET 
 3. Open http://localhost:5080/swagger, click Authorize, and enter the token.
 4. Request product ELEC-0001 in V1 and in V2. For XML, send the header `Accept: application/xml`.
 
-The token works only in the Development environment on your own computer. The warehouse endpoints need no token in this example. Add `RequireAuthorization()` to them before you expose them.
+The token works only in the Development environment on your own computer. The warehouse endpoints need no token in this example. Add `RequireAuthorization()` to them before you expose them. Any signed-in client can read any order in this example. In a real API, also check that the order belongs to the caller, as in Chapter 13.

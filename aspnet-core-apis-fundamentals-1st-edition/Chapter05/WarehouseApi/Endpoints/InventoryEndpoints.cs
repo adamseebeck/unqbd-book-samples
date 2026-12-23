@@ -57,8 +57,13 @@ public static class InventoryEndpoints
             IInventoryService inventoryService,
             CancellationToken cancellationToken) =>
         {
+            if (string.IsNullOrWhiteSpace(product.Sku))
+                return Results.BadRequest(new { Error = "SKU is required" });
+
             var created = await inventoryService.CreateProductAsync(product, cancellationToken);
-            return Results.Created($"/products/{created.Sku}", created);
+            return created is null
+                ? Results.Conflict(new { Error = "SKU already exists" })
+                : Results.Created($"/products/{created.Sku}", created);
         });
 
         // Update product

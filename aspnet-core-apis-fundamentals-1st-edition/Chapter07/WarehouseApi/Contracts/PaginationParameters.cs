@@ -7,5 +7,5 @@ public record PaginationParameters(
     public int Skip => (PageNumber - 1) * PageSize;
     public int Take => PageSize;
 
-    public bool IsValid => PageNumber > 0 && PageSize > 0 && PageSize <= 100;
+    public bool IsValid => PageNumber is > 0 and <= 100000 && PageSize is > 0 and <= 100;
 }

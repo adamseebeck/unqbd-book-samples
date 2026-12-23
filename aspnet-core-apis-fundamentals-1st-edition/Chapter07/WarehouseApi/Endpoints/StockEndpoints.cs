@@ -22,7 +22,7 @@ public static class StockEndpoints
         {
             if (!pagination.IsValid)
             {
-                return Results.BadRequest(new { Error = "PageNumber and PageSize must be positive, PageSize max 100" });
+                return Results.BadRequest(new { Error = "PageNumber must be 1 to 100000, PageSize 1 to 100" });
             }
 
             var filterWithWarehouse = filters with { WarehouseCode = warehouseCode };

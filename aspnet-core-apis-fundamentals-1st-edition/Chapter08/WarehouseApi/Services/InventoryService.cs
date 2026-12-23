@@ -132,7 +132,7 @@ public class InventoryService : IInventoryService
                     false, null, "Stock item not found", false, 404));
             }
 
-            if (item.OnHand + quantityChange < 0)
+            if (item.OnHand + quantityChange < item.Reserved)
             {
                 return Task.FromResult(new StockAdjustmentResult(
                     false, null, "Insufficient stock available", false, 409));

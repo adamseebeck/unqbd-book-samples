@@ -19,7 +19,7 @@ public class GlobalExceptionHandlingMiddleware
         {
             await _next(context);
         }
-        catch (Exception ex)
+        catch (Exception ex) when (ex is not BadHttpRequestException)
         {
             _logger.LogError(ex, "Unhandled exception occurred");
 

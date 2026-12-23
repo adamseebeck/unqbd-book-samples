@@ -23,7 +23,8 @@ public static class WarehouseEndpoints
         })
         .WithApiVersionSet(versionSet)
         .MapToApiVersion(1, 0)
-        .WithName("GetWarehouseHealthV1");
+        .MapToApiVersion(2, 0)
+        .WithName("GetWarehouseHealth");
 
         app.MapGet("api/v{version:apiVersion}/warehouses/{code}/inventory",
             async (string code, [FromQuery] string? sku, IInventoryService service) =>

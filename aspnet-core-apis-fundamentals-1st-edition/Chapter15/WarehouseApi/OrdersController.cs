@@ -40,7 +40,8 @@ public class OrdersController : ControllerBase
 
         if (result.IsFailure)
         {
-            return BadRequest(result.Error);
+            var status = await _orderService.GetOrderStatusAsync(orderId);
+            return status is null ? NotFound() : Conflict(result.Error);
         }
 
         var job = new FulfillmentJob(

@@ -1,5 +1,6 @@
 using Microsoft.AspNetCore.Mvc;
 using WarehouseApi.Contracts;
+using WarehouseApi.RoutingConstraints;
 using WarehouseApi.Services;
 
 namespace WarehouseApi.Endpoints;
@@ -23,6 +24,9 @@ public static class ProductEndpoints
             IProductService service,
             CancellationToken cancellationToken) =>
         {
+            if (!SkuRouteConstraint.SkuPattern.IsMatch(request.Sku ?? ""))
+                return Results.BadRequest("A SKU has three capital letters and four digits");
+
             var created = await service.CreateAsync(request, cancellationToken);
 
             if (created is null)

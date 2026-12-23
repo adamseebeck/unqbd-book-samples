@@ -16,7 +16,7 @@ public interface IInventoryService
         bool? isActive = null,
         CancellationToken cancellationToken = default);
 
-    Task<ProductSummary> CreateProductAsync(ProductSummary product, CancellationToken cancellationToken = default);
+    Task<ProductSummary?> CreateProductAsync(ProductSummary product, CancellationToken cancellationToken = default);
 
     Task<ProductSummary?> UpdateProductAsync(string sku, ProductSummary product, CancellationToken cancellationToken = default);
 

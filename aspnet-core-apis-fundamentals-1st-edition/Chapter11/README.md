@@ -18,10 +18,14 @@ The console window shows the address. The requests below are also in WarehouseAp
 
 In Development the application creates the WarehouseDb database at startup, applies the migrations, and adds three products (ELE0001, ELE0002, OFF0001) with 100 units each in the MAIN warehouse.
 
+If you already have a WarehouseDb database that you made while reading the chapter, delete it first, or the application stops at startup.
+
 Good first requests:
 
 - GET /api/stock?warehouseCode=MAIN
 - POST /api/orders without a warehouse code (201). Copy the id from the response.
 - POST /api/reservations with that id (200). The order is allocated when every line is reserved.
 
-To start again with a new database, run dotnet ef database drop in the WarehouseApi folder.
+To delete the database and start again with a new one, run this command in the WarehouseApi folder. It needs the EF Core tool (dotnet tool install --global dotnet-ef --version 10.0.*).
+
+    dotnet ef database drop

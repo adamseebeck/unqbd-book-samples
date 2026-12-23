@@ -21,7 +21,8 @@ public static class AdjustmentEndpoints
             var success = await inventoryService.AdjustStockAsync(request, cancellationToken);
             if (!success)
             {
-                return Results.NotFound(new { Error = "Stock item not found or not enough stock" });
+                var stock = await inventoryService.GetStockLevelAsync(request.WarehouseCode, request.Sku, cancellationToken);
+                return stock is null ? Results.NotFound() : Results.Conflict(new { Error = "Not enough stock" });
             }
 
             return Results.Accepted($"/inventory/adjustments/{Guid.NewGuid()}");

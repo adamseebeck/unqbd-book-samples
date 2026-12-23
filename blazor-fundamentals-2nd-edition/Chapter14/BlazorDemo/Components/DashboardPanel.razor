@@ -1,0 +1,9 @@
+<div class="dashboard-panel">
+    <h2>@Title</h2>
+    <p>@Description</p>
+</div>
+
+@code {
+    [Parameter] public string Title { get; set; } = string.Empty;
+    [Parameter] public string Description { get; set; } = string.Empty;
+}

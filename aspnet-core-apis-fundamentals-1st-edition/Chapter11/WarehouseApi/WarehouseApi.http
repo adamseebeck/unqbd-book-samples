@@ -1,0 +1,30 @@
+@host = http://localhost:5008
+
+GET {{host}}/api/stock?warehouseCode=MAIN&pageSize=2
+
+###
+
+POST {{host}}/api/orders
+Content-Type: application/json
+
+{
+  "customerReference": "PO-1001",
+  "lines": [
+    {
+      "sku": "ELE0001",
+      "quantity": 2
+    }
+  ]
+}
+
+###
+
+POST {{host}}/api/reservations
+Content-Type: application/json
+
+{
+  "orderId": "00000000-0000-0000-0000-000000000000",
+  "sku": "ELE0001",
+  "warehouseCode": "MAIN",
+  "quantity": 2
+}

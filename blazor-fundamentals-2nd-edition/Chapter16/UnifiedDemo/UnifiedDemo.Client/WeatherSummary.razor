@@ -1,0 +1,25 @@
+@if (Forecasts is null)
+{
+    <p>Loading...</p>
+}
+else
+{
+    <ul>
+        @foreach (var forecast in Forecasts)
+        {
+            <li>@forecast.Date: @forecast.TemperatureC °C, @forecast.Summary</li>
+        }
+    </ul>
+}
+
+@code {
+    [Inject] private HttpClient Http { get; set; } = default!;
+
+    [PersistentState]
+    public WeatherForecast[]? Forecasts { get; set; }
+
+    protected override async Task OnInitializedAsync()
+    {
+        Forecasts ??= await Http.GetFromJsonAsync<WeatherForecast[]>("/api/weather");
+    }
+}

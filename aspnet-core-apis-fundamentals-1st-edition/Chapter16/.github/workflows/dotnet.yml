@@ -1,0 +1,64 @@
+name: .NET CI/CD
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Setup .NET 10
+        uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: '10.0.x'
+
+      - name: Restore dependencies
+        run: dotnet restore
+
+      - name: Build
+        run: dotnet build --no-restore --configuration Release
+
+      - name: Test
+        run: dotnet test --no-build --configuration Release --verbosity normal
+
+  deploy:
+    needs: build-and-test
+    runs-on: ubuntu-latest
+    if: github.ref == 'refs/heads/main'
+    environment: production
+    concurrency: production # one deployment at a time
+
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Azure Login
+        uses: azure/login@v3
+        with:
+          creds: ${{ secrets.AZURE_CREDENTIALS }}
+
+      - name: Build and Push Image
+        run: az acr build --registry warehouseacr --image warehouseapi:${{ github.sha }} .
+
+      - name: Deploy to Staging
+        run: |
+          az webapp config container set --resource-group warehouse-rg \
+            --name warehouse-api \
+            --slot staging \
+            --container-image-name warehouseacr.azurecr.io/warehouseapi:${{ github.sha }}
+
+      - name: Health Check Staging
+        run: |
+          sleep 30
+          curl -f https://warehouse-api-staging.azurewebsites.net/health || exit 1
+
+      - name: Swap to Production
+        run: |
+          az webapp deployment slot swap --resource-group warehouse-rg \
+            --name warehouse-api \
+            --slot staging \
+            --target-slot production

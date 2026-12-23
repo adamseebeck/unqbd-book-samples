@@ -1,0 +1,8 @@
+@page "/diagnostics"
+@rendermode InteractiveServer
+@inject DataService Data
+
+<WeatherComponent />
+<SignInButton />
+<button @onclick="Data.LoadData">Load Data</button>
+<button @onclick="Data.SimulateError">Simulate Error</button>

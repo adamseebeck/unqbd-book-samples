@@ -1,0 +1,36 @@
+@host = http://localhost:5008
+
+GET {{host}}/api/products
+
+###
+
+GET {{host}}/api/warehouses/MAIN/stock/ELE0001
+
+###
+
+POST {{host}}/api/warehouses/MAIN/stock/ELE0001/adjustments
+Content-Type: application/json
+
+{
+  "quantityChange": 5,
+  "reasonCode": "CYCLE_COUNT"
+}
+
+###
+
+POST {{host}}/api/orders?warehouseCode=MAIN
+Content-Type: application/json
+
+{
+  "customerReference": "PO-1001",
+  "lines": [
+    {
+      "sku": "ELE0001",
+      "quantity": 2
+    }
+  ]
+}
+
+###
+
+PUT {{host}}/api/orders/00000000-0000-0000-0000-000000000000/status?newStatus=Allocated

@@ -1,0 +1,31 @@
+@inject IJSRuntime JS
+@rendermode InteractiveServer
+@implements IAsyncDisposable
+
+<button class="btn btn-primary" @onclick="ShowModuleAlert">Show Module Alert</button>
+
+@code {
+    private IJSObjectReference? module;
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (firstRender)
+        {
+            module = await JS.InvokeAsync<IJSObjectReference>("import", "./js/alertModule.js");
+        }
+    }
+
+    private async Task ShowModuleAlert()
+    {
+        if (module != null)
+        {
+            await module.InvokeVoidAsync("showAlert", "Hello from a JS module!");
+        }
+    }
+
+    public async ValueTask DisposeAsync()
+    {
+        try { if (module != null) await module.DisposeAsync(); }
+        catch (JSDisconnectedException) { } // The browser is already gone.
+    }
+}

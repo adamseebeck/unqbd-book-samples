@@ -1,0 +1,18 @@
+@page "/add-user"
+@rendermode InteractiveServer
+
+@inject HttpClient Http
+
+<button @onclick="CreateUser">Add User</button>
+<p>@result</p>
+
+@code {
+    private string? result;
+
+    async Task CreateUser()
+    {
+        var newUser = new User { Name = "Jane Doe", Email = "jane@example.com" };
+        var response = await Http.PostAsJsonAsync("https://jsonplaceholder.typicode.com/users", newUser);
+        result = response.IsSuccessStatusCode ? "User added." : "Unable to add user.";
+    }
+}

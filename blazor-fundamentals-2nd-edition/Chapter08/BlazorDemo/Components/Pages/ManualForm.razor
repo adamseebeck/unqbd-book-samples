@@ -1,0 +1,25 @@
+@page "/manual-form"
+@rendermode InteractiveServer
+
+<EditForm Model="this" OnSubmit="ValidateManually">
+    <InputText @bind-Value="inputValue" />
+    <p>@errorMessage</p>
+    <button type="submit">Submit</button>
+</EditForm>
+
+@code {
+    private string inputValue = string.Empty;
+    private string errorMessage = string.Empty;
+
+    void ValidateManually()
+    {
+        if (string.IsNullOrWhiteSpace(inputValue))
+        {
+            errorMessage = "Value cannot be empty.";
+        }
+        else
+        {
+            errorMessage = string.Empty;
+        }
+    }
+}

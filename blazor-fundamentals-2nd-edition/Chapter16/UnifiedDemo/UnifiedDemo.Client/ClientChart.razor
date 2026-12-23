@@ -1,0 +1,17 @@
+@inject IJSRuntime JS
+
+<p>This chart runs in: @RendererInfo.Name</p>
+<canvas @ref="canvas" width="260" height="120"></canvas>
+
+@code {
+    private ElementReference canvas;
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (firstRender)
+        {
+            await using var module = await JS.InvokeAsync<IJSObjectReference>("import", "./js/clientChart.js");
+            await module.InvokeVoidAsync("draw", canvas, new[] { 40, 80, 60, 110, 90 });
+        }
+    }
+}

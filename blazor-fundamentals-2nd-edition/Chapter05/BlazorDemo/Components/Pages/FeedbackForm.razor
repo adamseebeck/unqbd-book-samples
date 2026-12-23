@@ -1,0 +1,43 @@
+@page "/feedback"
+@using System.ComponentModel.DataAnnotations
+@rendermode InteractiveServer
+
+<h3>Feedback</h3>
+
+@if (!submitted)
+{
+    <EditForm Model="@feedback" OnValidSubmit="HandleSubmit" FormName="feedbackForm">
+        <DataAnnotationsValidator />
+        <ValidationSummary />
+
+        <InputText @bind-Value="feedback.Name" placeholder="Your name" />
+        <ValidationMessage For="@(() => feedback.Name)" />
+
+        <br />
+
+        <InputTextArea @bind-Value="feedback.Message" placeholder="Your message" />
+        <ValidationMessage For="@(() => feedback.Message)" />
+
+        <br />
+
+        <button type="submit">Send</button>
+    </EditForm>
+}
+else
+{
+    <p>Thanks, @feedback.Name! You wrote:</p>
+    <blockquote>@feedback.Message</blockquote>
+}
+
+@code {
+    private Feedback feedback = new();
+    private bool submitted = false;
+
+    private void HandleSubmit() => submitted = true;
+
+    public class Feedback
+    {
+        [Required] public string Name { get; set; } = string.Empty;
+        [Required] public string Message { get; set; } = string.Empty;
+    }
+}

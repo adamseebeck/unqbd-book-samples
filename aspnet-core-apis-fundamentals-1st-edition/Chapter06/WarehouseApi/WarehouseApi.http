@@ -1,0 +1,22 @@
+@host = http://localhost:5006
+
+GET {{host}}/api/warehouses/WH001/stock?pageNumber=1&pageSize=10&sortBy=onhand
+
+###
+
+POST {{host}}/api/warehouses/WH001/stock/SKU1234/adjustments
+Idempotency-Key: 5f2b7c1e-0001
+Content-Type: application/json
+
+{
+  "quantityChange": 5,
+  "reasonCode": "RECEIPT"
+}
+
+###
+
+GET {{host}}/api/warehouses/WH001/stock/SKU1234
+
+###
+
+GET {{host}}/api/products?searchTerm=widget

@@ -1,0 +1,7 @@
+@page "/settings"
+
+@using Microsoft.Extensions.Options
+@inject IOptions<AppSettings> Settings
+
+<h3>@Settings.Value.ApplicationName</h3>
+<p>API Base URL: @Settings.Value.ApiBaseUrl</p>

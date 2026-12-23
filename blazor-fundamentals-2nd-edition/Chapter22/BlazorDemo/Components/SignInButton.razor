@@ -1,0 +1,4 @@
+@using Microsoft.ApplicationInsights
+@inject TelemetryClient Telemetry
+
+<button @onclick='() => Telemetry.TrackEvent("UserSignedIn")'>Sign In</button>

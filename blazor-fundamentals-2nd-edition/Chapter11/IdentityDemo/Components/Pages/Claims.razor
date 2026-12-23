@@ -1,0 +1,24 @@
+@page "/claims"
+
+@using System.Security.Claims
+@inject AuthenticationStateProvider AuthStateProvider
+
+@code {
+    private IEnumerable<Claim>? claims;
+
+    protected override async Task OnInitializedAsync()
+    {
+        var authState = await AuthStateProvider.GetAuthenticationStateAsync();
+        claims = authState.User.Claims;
+    }
+}
+
+@if (claims is not null)
+{
+    <ul>
+        @foreach (var claim in claims)
+        {
+            <li>@claim.Type</li>
+        }
+    </ul>
+}

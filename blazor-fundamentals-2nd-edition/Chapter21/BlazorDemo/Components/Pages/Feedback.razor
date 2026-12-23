@@ -1,0 +1,64 @@
+@page "/accessible-feedback"
+@rendermode InteractiveServer
+@using System.ComponentModel.DataAnnotations
+
+<PageTitle>Feedback Form</PageTitle>
+
+<h1 id="formTitle">Feedback Form</h1>
+
+<EditForm Model="@feedback" FormName="feedbackForm" OnValidSubmit="HandleSubmit"
+          OnInvalidSubmit="() => submitted = false"
+          aria-labelledby="formTitle" role="form">
+    <DataAnnotationsValidator />
+    <div role="alert">
+        <ValidationSummary />
+    </div>
+
+    <div class="form-group">
+        <label for="name">Name</label>
+        <InputText id="name" class="form-control" 
+                   @bind-Value="feedback.Name"
+                   aria-required="true"
+                   aria-describedby="nameDesc nameError" />
+        <small id="nameDesc">Enter your full name.</small>
+        <div id="nameError"><ValidationMessage For="@(() => feedback.Name)" /></div>
+    </div>
+
+    <div class="form-group">
+        <label for="comments">Comments</label>
+        <InputTextArea id="comments" class="form-control" 
+                       @bind-Value="feedback.Comments"
+                       aria-required="true"
+                       aria-describedby="commentsDesc commentsError" />
+        <small id="commentsDesc">Write your message or feedback here.</small>
+        <div id="commentsError"><ValidationMessage For="@(() => feedback.Comments)" /></div>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Submit</button>
+</EditForm>
+
+<div role="status" aria-live="polite">
+    @if (submitted)
+    {
+        <p class="alert alert-success">Thanks for your feedback!</p>
+    }
+</div>
+
+@code {
+    private FeedbackModel feedback = new();
+    private bool submitted = false;
+
+    private void HandleSubmit()
+    {
+        submitted = true;
+    }
+
+    public class FeedbackModel
+    {
+        [Required]
+        public string Name { get; set; } = string.Empty;
+
+        [Required]
+        public string Comments { get; set; } = string.Empty;
+    }
+}

@@ -1,0 +1,11 @@
+<!-- ChildComponent.razor -->
+<button class="btn btn-primary" @onclick="NotifyParent">Notify Parent</button>
+
+@code {
+    [Parameter] public EventCallback<string> OnNotify { get; set; }
+
+    private async Task NotifyParent()
+    {
+        await OnNotify.InvokeAsync("Message from Child!");
+    }
+}

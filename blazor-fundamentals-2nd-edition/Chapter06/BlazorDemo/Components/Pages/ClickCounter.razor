@@ -1,0 +1,13 @@
+@page "/click-counter"
+@rendermode InteractiveServer
+
+<button @onclick="Increment">Clicked @clickCount times</button>
+
+@code {
+    private int clickCount = 0;
+
+    void Increment()
+    {
+        clickCount++;
+    }
+}

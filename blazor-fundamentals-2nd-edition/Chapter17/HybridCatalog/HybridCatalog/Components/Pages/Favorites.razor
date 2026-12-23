@@ -1,0 +1,21 @@
+@page "/favorites"
+@rendermode InteractiveServer
+@inject FavoritesService FavoriteStore
+@implements IDisposable
+
+<h3>Favorites</h3>
+
+<ul>
+    @foreach (var name in FavoriteStore.All)
+    {
+        <li>@name</li>
+    }
+</ul>
+
+@code {
+    protected override void OnInitialized() => FavoriteStore.Changed += Refresh;
+
+    private void Refresh() => InvokeAsync(StateHasChanged);
+
+    public void Dispose() => FavoriteStore.Changed -= Refresh;
+}

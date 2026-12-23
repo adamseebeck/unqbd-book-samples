@@ -1,0 +1,3 @@
+@host = http://localhost:5018
+
+# This project has no endpoints yet. Map your own in Program.cs, then call them here.

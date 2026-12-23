@@ -1,0 +1,9 @@
+@page "/two-way"
+@rendermode InteractiveServer
+
+<input @bind="userInput" @bind:event="oninput" placeholder="Enter text here" />
+<p>You typed: @userInput</p>
+
+@code {
+    string userInput = string.Empty;
+}

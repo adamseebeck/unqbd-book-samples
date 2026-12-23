@@ -1,0 +1,38 @@
+@page "/error-handling"
+
+@inject HttpClient Http
+
+@code {
+    private User[]? users;
+    private string? errorMessage;
+
+    protected override async Task OnInitializedAsync()
+    {
+        try
+        {
+            var response = await Http.GetAsync("https://jsonplaceholder.typicode.com/users");
+            if (response.IsSuccessStatusCode)
+            {
+                users = await response.Content.ReadFromJsonAsync<User[]>();
+            }
+            else
+            {
+                errorMessage = "Unable to load users.";
+            }
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine($"Error loading users: {ex.Message}");
+            errorMessage = "Unable to load users.";
+        }
+    }
+}
+
+@if (!string.IsNullOrEmpty(errorMessage))
+{
+    <p class="text-danger">@errorMessage</p>
+}
+else if (users != null)
+{
+    <p>Loaded @users.Length users.</p>
+}

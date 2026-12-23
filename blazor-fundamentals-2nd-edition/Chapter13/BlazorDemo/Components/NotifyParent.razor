@@ -1,0 +1,12 @@
+<ChildComponent OnNotify="HandleNotification" />
+
+<p>@notificationMessage</p>
+
+@code {
+    private string notificationMessage = string.Empty;
+
+    private void HandleNotification(string message)
+    {
+        notificationMessage = message;
+    }
+}

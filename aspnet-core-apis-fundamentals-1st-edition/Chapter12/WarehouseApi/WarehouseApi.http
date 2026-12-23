@@ -1,0 +1,27 @@
+@host = http://localhost:5012
+
+GET {{host}}/api/health
+
+###
+
+GET {{host}}/api/stock/items/ABC1234
+
+###
+
+GET {{host}}/api/stock/items/UNKNOWN
+
+###
+
+POST {{host}}/api/stock/adjust
+Content-Type: application/json
+
+{
+  "sku": "INVALID-SKU",
+  "warehouseCode": "WH-001",
+  "quantity": 5,
+  "reasonCode": "DAMAGE"
+}
+
+###
+
+POST {{host}}/api/orders/NOT-FOUND/allocate

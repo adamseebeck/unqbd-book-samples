@@ -1,0 +1,40 @@
+@host = http://localhost:5008
+
+POST {{host}}/api/products
+X-Correlation-ID: abc-123
+Content-Type: application/json
+
+{
+  "sku": "ABC1234",
+  "name": "Blue widget",
+  "description": "Small and blue",
+  "unitPrice": 19.99
+}
+
+###
+
+POST {{host}}/api/products
+Content-Type: application/json
+
+{
+  "sku": "abc-1",
+  "name": "Blue widget",
+  "description": "Small and blue",
+  "unitPrice": 19.99
+}
+
+###
+
+POST {{host}}/api/orders
+Content-Type: application/json
+
+{
+  "customerReference": "PO-1001",
+  "fulfillmentWarehouseCode": "WH001",
+  "lines": [
+    {
+      "sku": "ABC1234",
+      "quantity": 2
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+@page "/lazy"
+@rendermode InteractiveWebAssembly
+@using Microsoft.AspNetCore.Components.WebAssembly.Services
+@inject LazyAssemblyLoader loader
+
+<button @onclick="LoadComponent">Load Heavy Component</button>
+
+@if (heavyComponent is not null)
+{
+    <DynamicComponent Type="heavyComponent" />
+}
+
+@code {
+    private Type? heavyComponent;
+
+    private async Task LoadComponent()
+    {
+        await loader.LoadAssembliesAsync(new[] { "YourLargeAssembly.dll" });
+        heavyComponent = AppDomain.CurrentDomain.GetAssemblies()
+            .First(a => a.GetName().Name == "YourLargeAssembly")
+            .GetType("YourLargeAssembly.HeavyComponent");
+    }
+}

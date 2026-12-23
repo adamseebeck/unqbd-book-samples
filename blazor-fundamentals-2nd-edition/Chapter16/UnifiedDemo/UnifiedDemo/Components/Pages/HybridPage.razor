@@ -1,0 +1,21 @@
+@page "/hybrid-page"
+
+<h2>Mixed-Mode Page</h2>
+
+<Intro />
+
+<ServerClock @rendermode="InteractiveServer" />
+
+<p>
+    <a href="hybrid-page?mode=server">Server chart</a> |
+    <a href="hybrid-page?mode=wasm">WebAssembly chart</a>
+</p>
+
+<ClientChart @rendermode="ChartMode" />
+
+@code {
+    [SupplyParameterFromQuery]
+    private string? Mode { get; set; }
+
+    private IComponentRenderMode ChartMode => Mode == "server" ? InteractiveServer : InteractiveWebAssembly;
+}

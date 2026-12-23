@@ -1,0 +1,88 @@
+name: Deploy Inventory System
+
+on:
+  push:
+    branches: [main]
+
+# Never run two deployments at the same time
+concurrency:
+  group: deploy-production
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+
+      - name: Restore
+        run: dotnet restore
+
+      - name: Build
+        run: dotnet build --no-restore --configuration Release
+
+      - name: Test
+        run: dotnet test --no-build --configuration Release --verbosity normal
+
+      - name: Publish
+        run: dotnet publish InventoryManagement.API/InventoryManagement.API.csproj -c Release -o ./publish
+
+      - name: Upload Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: api-publish
+          path: ./publish
+
+  database:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+
+      - name: Install EF Tool
+        run: dotnet tool install --global dotnet-ef --version 10.0.*
+
+      - name: Generate Script
+        env:
+          # Only needed so the app can start. Generating a script does not connect.
+          ConnectionStrings__DefaultConnection: Server=localhost;Database=DesignTimeOnly;Integrated Security=True
+        run: dotnet ef migrations script --idempotent --project InventoryManagement.Data --startup-project InventoryManagement.API --output migrations.sql
+
+      - name: Azure Login
+        uses: azure/login@v2
+        with:
+          creds: ${{ secrets.AZURE_CREDENTIALS }}
+
+      - name: Deploy Database
+        uses: azure/sql-action@v2
+        with:
+          connection-string: ${{ secrets.AZURE_SQL_CONNECTION_STRING }}
+          path: ./migrations.sql
+          # Without -b, a failed script does not stop the workflow
+          arguments: '-b'
+
+  deploy:
+    needs: [build, database]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download Artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: api-publish
+          path: ./publish
+
+      - name: Deploy to Azure Web App
+        uses: azure/webapps-deploy@v3
+        with:
+          app-name: 'inventory-management-api'
+          publish-profile: ${{ secrets.AZURE_PUBLISH_PROFILE }}
+          package: ./publish

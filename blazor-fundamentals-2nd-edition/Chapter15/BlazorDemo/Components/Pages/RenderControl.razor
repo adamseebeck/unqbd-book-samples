@@ -1,0 +1,19 @@
+@page "/render-control"
+@rendermode InteractiveServer
+
+<h1>Render Control</h1>
+
+<p>Counter: @counter</p>
+<button class="btn btn-primary" @onclick="IncrementCounter">Click Me</button>
+
+@code {
+    private int counter;
+
+    protected override bool ShouldRender()
+    {
+        // Render only every fifth increment
+        return counter % 5 == 0;
+    }
+
+    private void IncrementCounter() => counter++;
+}

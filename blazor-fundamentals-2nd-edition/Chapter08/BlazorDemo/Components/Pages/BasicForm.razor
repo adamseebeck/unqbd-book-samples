@@ -1,0 +1,22 @@
+@page "/basic-form"
+@rendermode InteractiveServer
+
+<EditForm Model="user" OnValidSubmit="HandleValidSubmit" FormName="basicForm">
+    <InputText id="name" @bind-Value="user.Name" />
+    <ValidationMessage For="@(() => user.Name)" />
+    <button type="submit">Submit</button>
+</EditForm>
+
+@code {
+    private UserModel user = new();
+
+    void HandleValidSubmit()
+    {
+        Console.WriteLine($"Submitted: {user.Name}");
+    }
+
+    public class UserModel
+    {
+        public string Name { get; set; } = string.Empty;
+    }
+}

@@ -1,0 +1,20 @@
+@implements IDisposable
+
+<h4>Live Counter (Server)</h4>
+<p>Seconds elapsed: <strong>@seconds</strong></p>
+
+@code {
+    private int seconds;
+    private System.Threading.Timer? timer;
+
+    protected override void OnInitialized()
+    {
+        timer = new System.Threading.Timer(_ =>
+        {
+            seconds++;
+            InvokeAsync(StateHasChanged);
+        }, null, 1000, 1000);
+    }
+
+    public void Dispose() => timer?.Dispose();
+}

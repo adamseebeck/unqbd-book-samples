@@ -1,0 +1,16 @@
+<div>
+    <p>@(showMessage ? Message : HiddenText)</p>
+    <button @onclick="Toggle">Toggle Message</button>
+</div>
+
+@code {
+    [Parameter] public string Message { get; set; } = "You found the secret!";
+    [Parameter] public string HiddenText { get; set; } = "Click to reveal the message.";
+
+    private bool showMessage = false;
+
+    private void Toggle()
+    {
+        showMessage = !showMessage;
+    }
+}

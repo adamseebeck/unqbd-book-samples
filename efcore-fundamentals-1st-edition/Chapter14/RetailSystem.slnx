@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="RetailSystem.Data/RetailSystem.Data.csproj" />
+  <Project Path="RetailSystem.Demo/RetailSystem.Demo.csproj" />
+  <Project Path="RetailSystem.Domain/RetailSystem.Domain.csproj" />
+</Solution>

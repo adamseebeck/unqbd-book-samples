@@ -28,7 +28,8 @@ public class OrderSearchSpecification : Specification<Order>
 
         if (endDate.HasValue)
         {
-            Query.Where(o => o.OrderDate <= endDate.Value);
+            // Include the whole end day
+            Query.Where(o => o.OrderDate.Date <= endDate.Value.Date);
         }
 
         Query.OrderByDescending(o => o.OrderDate).ThenByDescending(o => o.Id);

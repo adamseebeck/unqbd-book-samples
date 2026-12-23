@@ -11,7 +11,7 @@ The InventoryManagement solution from Chapter 15 with query tags, log scopes, a 
 ## How to run it
 
 1. Open InventoryManagement.slnx in Visual Studio.
-2. In the Package Manager Console, choose InventoryManagement.Data as the default project and run Update-Database. Until you do, /health reports Unhealthy.
+2. In the Package Manager Console, choose InventoryManagement.Data as the default project and run Update-Database. Until you do, /health reports Unhealthy. If you created InventoryDev with your own migration, use another database name in appsettings.Development.json.
 3. Run InventoryManagement.API and open /health. After you have placed an order with POST /api/orders, open /api/order/1 and look for the comment "API: GetOrder" and the RequestId in the console window.
 
 From the command line, in this folder:

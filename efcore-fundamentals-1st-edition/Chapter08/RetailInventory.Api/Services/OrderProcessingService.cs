@@ -1,6 +1,7 @@
 using System.Data;
 using Microsoft.Data.SqlClient;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Storage;
 using RetailInventory.Data.Context;
 using RetailInventory.Domain.Entities;
 
@@ -38,90 +39,15 @@ public class OrderProcessingService
         }
     }
 
-    public Task<OrderResult> ProcessNewOrderAsync(CreateOrderRequest request) =>
-        RunInStrategyAsync(() => ProcessNewOrderCoreAsync(request));
-
-    private async Task<OrderResult> ProcessNewOrderCoreAsync(CreateOrderRequest request)
+    public async Task<OrderResult> ProcessNewOrderAsync(CreateOrderRequest request)
     {
-        using var transaction = await _context.Database.BeginTransactionAsync();
-
         try
         {
-            if (request.Items.Count == 0)
-            {
-                await transaction.RollbackAsync();
-                return OrderResult.Failure("An order needs at least one item");
-            }
-
-            var order = new Order
-            {
-                CustomerId = request.CustomerId,
-                OrderDate = DateTime.UtcNow,
-                Status = OrderStatus.Pending,
-                ShippingAddress = request.ShippingAddress
-            };
-
-            decimal totalAmount = 0;
-            var processedProducts = new HashSet<int>(); // Prevent duplicate line items
-
-            foreach (var itemRequest in request.Items)
-            {
-                // Detect duplicate products and invalid quantities to prevent inventory errors
-                if (itemRequest.Quantity < 1 || !processedProducts.Add(itemRequest.ProductId))
-                {
-                    await transaction.RollbackAsync();
-                    return OrderResult.Failure(
-                        $"Duplicate product or invalid quantity for product {itemRequest.ProductId}");
-                }
-
-                var product = await _context.Products
-                    .FirstOrDefaultAsync(p => p.Id == itemRequest.ProductId);
-
-                if (product == null)
-                {
-                    await transaction.RollbackAsync();
-                    return OrderResult.Failure($"Product {itemRequest.ProductId} not found");
-                }
-
-                if (product.StockQuantity < itemRequest.Quantity)
-                {
-                    await transaction.RollbackAsync();
-                    return OrderResult.Failure(
-                        $"Insufficient inventory for {product.Name}. " +
-                        $"Available: {product.StockQuantity}, Requested: {itemRequest.Quantity}");
-                }
-
-                product.StockQuantity -= itemRequest.Quantity;
-                product.LastModified = DateTime.UtcNow;
-
-                var orderItem = new OrderItem
-                {
-                    ProductId = product.Id,
-                    Quantity = itemRequest.Quantity,
-                    UnitPrice = product.Price
-                };
-
-                order.OrderItems.Add(orderItem);
-                totalAmount += orderItem.Quantity * orderItem.UnitPrice;
-            }
-
-            order.TotalAmount = totalAmount;
-
-            _context.Orders.Add(order);
-            await _context.SaveChangesAsync();
-            await transaction.CommitAsync();
-
-            _logger.LogInformation(
-                "Order {OrderId} created successfully for customer {CustomerId}",
-                order.Id,
-                request.CustomerId);
-
-            return OrderResult.Success(order.Id);
+            return await RunInStrategyAsync(() => ProcessNewOrderCoreAsync(request));
         }
-        catch (DbUpdateException ex)
+        // Outside the execution strategy, so that it can retry a transient failure first
+        catch (Exception ex) when (ex is DbUpdateException or RetryLimitExceededException)
         {
-            await transaction.RollbackAsync();
-
             _logger.LogError(ex, "Database error processing order for customer {CustomerId}",
                 request.CustomerId);
 
@@ -129,16 +55,100 @@ public class OrderProcessingService
         }
     }
 
-    public async Task<bool> UpdateOrderItemAsync(int orderId, OrderItemUpdateDto updateDto)
+    private async Task<OrderResult> ProcessNewOrderCoreAsync(CreateOrderRequest request)
     {
-        // Using implicit transaction for single SaveChanges; explicit transaction
-        // not required here as this is an atomic update of one entity group
+        using var transaction = await _context.Database.BeginTransactionAsync();
+
+        if (request.Items.Count == 0)
+        {
+            await transaction.RollbackAsync();
+            return OrderResult.Failure("An order needs at least one item");
+        }
+
+        var order = new Order
+        {
+            CustomerId = request.CustomerId,
+            OrderDate = DateTime.UtcNow,
+            Status = OrderStatus.Pending,
+            ShippingAddress = request.ShippingAddress
+        };
+
+        decimal totalAmount = 0;
+        var processedProducts = new HashSet<int>(); // Prevent duplicate line items
+
+        foreach (var itemRequest in request.Items)
+        {
+            // Detect duplicate products and invalid quantities to prevent inventory errors
+            if (itemRequest.Quantity < 1 || !processedProducts.Add(itemRequest.ProductId))
+            {
+                await transaction.RollbackAsync();
+                return OrderResult.Failure(
+                    $"Duplicate product or invalid quantity for product {itemRequest.ProductId}");
+            }
+
+            var product = await _context.Products
+                .FirstOrDefaultAsync(p => p.Id == itemRequest.ProductId);
+
+            if (product == null)
+            {
+                await transaction.RollbackAsync();
+                return OrderResult.Failure($"Product {itemRequest.ProductId} not found");
+            }
+
+            if (product.StockQuantity < itemRequest.Quantity)
+            {
+                await transaction.RollbackAsync();
+                return OrderResult.Failure(
+                    $"Insufficient inventory for {product.Name}. " +
+                    $"Available: {product.StockQuantity}, Requested: {itemRequest.Quantity}");
+            }
+
+            product.StockQuantity -= itemRequest.Quantity;
+            product.LastModified = DateTime.UtcNow;
+
+            var orderItem = new OrderItem
+            {
+                ProductId = product.Id,
+                Quantity = itemRequest.Quantity,
+                UnitPrice = product.Price
+            };
+
+            order.OrderItems.Add(orderItem);
+            totalAmount += orderItem.Quantity * orderItem.UnitPrice;
+        }
+
+        order.TotalAmount = totalAmount;
+
+        _context.Orders.Add(order);
+        await _context.SaveChangesAsync();
+        await transaction.CommitAsync();
+
+        _logger.LogInformation(
+            "Order {OrderId} created successfully for customer {CustomerId}",
+            order.Id,
+            request.CustomerId);
+
+        return OrderResult.Success(order.Id);
+    }
+
+    public Task<bool> UpdateOrderItemAsync(int orderId, OrderItemUpdateDto updateDto) =>
+        RunInStrategyAsync(() => UpdateOrderItemCoreAsync(orderId, updateDto));
+
+    private async Task<bool> UpdateOrderItemCoreAsync(int orderId, OrderItemUpdateDto updateDto)
+    {
+        using var transaction = await _context.Database.BeginTransactionAsync();
+
+        // This update locks the order until the commit, so a second call waits
+        var locked = await _context.Orders
+            .Where(o => o.Id == orderId && o.Status == OrderStatus.Pending)
+            .ExecuteUpdateAsync(s => s.SetProperty(o => o.ModifiedDate, DateTime.UtcNow));
+
+        if (locked == 0)
+            return false;
+
         var order = await _context.Orders
             .Include(o => o.OrderItems)
-            .FirstOrDefaultAsync(o => o.Id == orderId);
-
-        if (order == null || order.Status != OrderStatus.Pending)
-            return false;
+            .FirstAsync(o => o.Id == orderId);
 
         var item = order.OrderItems.FirstOrDefault(i => i.Id == updateDto.ItemId);
         if (item == null || updateDto.NewQuantity < 1)
@@ -156,6 +166,7 @@ public class OrderProcessingService
         order.TotalAmount = order.OrderItems.Sum(i => i.Quantity * i.UnitPrice);
 
         await _context.SaveChangesAsync();
+        await transaction.CommitAsync();
         return true;
     }
 
@@ -166,36 +177,31 @@ public class OrderProcessingService
     {
         using var transaction = await _context.Database.BeginTransactionAsync();
 
-        try
+        // Only one call can change the status, so the stock is restored once
+        var cancelled = await _context.Orders
+            .Where(o => o.Id == orderId && o.Status == OrderStatus.Pending)
+            .ExecuteUpdateAsync(s => s.SetProperty(o => o.Status, OrderStatus.Cancelled));
+
+        if (cancelled == 0)
+            return false;
+
+        var items = await _context.OrderItems
+            .Where(i => i.OrderId == orderId)
+            .ToListAsync();
+
+        foreach (var item in items)
         {
-            var order = await _context.Orders
-                .Include(o => o.OrderItems)
-                .FirstOrDefaultAsync(o => o.Id == orderId);
-
-            // Idempotency check: prevent double inventory restoration
-            if (order == null || order.Status == OrderStatus.Shipped || order.Status == OrderStatus.Cancelled)
-                return false;
-
-            foreach (var item in order.OrderItems)
+            var product = await _context.Products.FindAsync(item.ProductId);
+            if (product != null)
             {
-                var product = await _context.Products.FindAsync(item.ProductId);
-                if (product != null)
-                {
-                    product.StockQuantity += item.Quantity;
-                }
+                product.StockQuantity += item.Quantity;
             }
-
-            order.Status = OrderStatus.Cancelled;
-            await _context.SaveChangesAsync();
-            await transaction.CommitAsync();
-
-            return true;
         }
-        catch
-        {
-            await transaction.RollbackAsync();
-            throw;
-        }
+
+        await _context.SaveChangesAsync();
+        await transaction.CommitAsync();
+
+        return true;
     }
 
     public Task<Order> ProcessOrderAsync(int customerId, List<OrderItemDto> items) =>
@@ -260,11 +266,6 @@ public class OrderProcessingService
                 // Clear tracked entities and wait before retry
                 _context.ChangeTracker.Clear();
                 await Task.Delay(100 * retryCount);
-            }
-            catch (Exception)
-            {
-                await transaction.RollbackAsync();
-                throw;
             }
         }
 
@@ -365,11 +366,6 @@ public class OrderProcessingService
 
                 // Clear tracked entities to ensure fresh data on retry
                 _context.ChangeTracker.Clear();
-            }
-            catch (Exception)
-            {
-                await transaction.RollbackAsync(cancellationToken);
-                throw;
             }
         }
     }

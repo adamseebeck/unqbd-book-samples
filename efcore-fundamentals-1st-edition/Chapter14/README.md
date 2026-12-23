@@ -19,8 +19,8 @@ From this folder:
 dotnet run --project RetailSystem.Demo
 ```
 
-The program creates a LocalDB database named RetailSystemDemo and starts it empty on every run. To use another SQL Server, pass its connection string:
+The program creates a LocalDB database named RetailSystemDemo and starts it empty on every run. To use another SQL Server, pass a connection string. Warning: the program deletes the database named in that string and creates it again, so do not name one that you want to keep:
 
 ```
-dotnet run --project RetailSystem.Demo -- "your connection string"
+dotnet run --project RetailSystem.Demo -- "Server=your-server;Database=RetailSystemDemo;Trusted_Connection=True;TrustServerCertificate=True"
 ```

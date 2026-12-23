@@ -23,6 +23,6 @@ Open InventoryManagement.slnx in Visual Studio. In the Package Manager Console, 
     dotnet ef database update --project InventoryManagement.Data --startup-project InventoryManagement.API
     dotnet run --project InventoryManagement.API
 
-The first command needs the dotnet-ef tool: `dotnet tool install --global dotnet-ef --version 10.0.*`. It creates a LocalDB database named InventoryDev with three sample products, a supplier and a customer.
+The first command needs the dotnet-ef tool: `dotnet tool install --global dotnet-ef --version 10.0.*`. It creates a LocalDB database named InventoryDev with three sample products, a supplier and a customer. If you created InventoryDev with your own migration, use another database name in appsettings.Development.json.
 
 Then open http://localhost:5009/openapi/v1.json to see that the API answers. There are no controllers yet: they come in Chapter 11.

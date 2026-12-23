@@ -16,6 +16,10 @@ public class ProductCatalogService
     public async Task<PagedResult<ProductSummaryDto>> SearchProductsAsync(
         ProductSearchCriteria criteria)
     {
+        // Keep the page values in a range that cannot overflow in Skip
+        criteria.PageNumber = Math.Clamp(criteria.PageNumber, 1, 1_000_000);
+        criteria.PageSize = Math.Clamp(criteria.PageSize, 1, 50);
+
         // Start with IQueryable for composability
         IQueryable<Product> query = _context.Products
             .AsNoTracking()

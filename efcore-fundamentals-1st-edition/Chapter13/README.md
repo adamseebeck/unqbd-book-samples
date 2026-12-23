@@ -12,7 +12,7 @@ The InventoryManagement solution from Chapter 12 with the reporting repository, 
 ## How to run it
 
 1. Open InventoryManagement.slnx in Visual Studio.
-2. In the Package Manager Console, choose InventoryManagement.Data as the default project and run Update-Database. This creates or updates the InventoryDev database.
+2. In the Package Manager Console, choose InventoryManagement.Data as the default project and run Update-Database. This creates or updates the InventoryDev database. If you created InventoryDev with your own migration, use another database name in appsettings.Development.json.
 3. Run InventoryManagement.API and open /api/dashboard.
 
 From the command line, in this folder:

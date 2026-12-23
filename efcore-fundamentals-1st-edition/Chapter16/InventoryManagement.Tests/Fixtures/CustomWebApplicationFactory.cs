@@ -2,7 +2,9 @@ using InventoryManagement.Data;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Mvc.Testing;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Infrastructure;
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.DependencyInjection.Extensions;
 
 public class CustomWebApplicationFactory : WebApplicationFactory<Program>
 {
@@ -17,13 +19,9 @@ public class CustomWebApplicationFactory : WebApplicationFactory<Program>
     {
         builder.ConfigureServices(services =>
         {
-            var descriptor = services.SingleOrDefault(
-                d => d.ServiceType == typeof(DbContextOptions<InventoryDbContext>));
-
-            if (descriptor != null)
-            {
-                services.Remove(descriptor);
-            }
+            // Remove the options and the configuration that Program.cs registered
+            services.RemoveAll<DbContextOptions<InventoryDbContext>>();
+            services.RemoveAll<IDbContextOptionsConfiguration<InventoryDbContext>>();
 
             services.AddDbContext<InventoryDbContext>(options =>
             {

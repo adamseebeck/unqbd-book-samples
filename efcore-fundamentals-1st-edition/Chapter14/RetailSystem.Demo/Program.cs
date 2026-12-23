@@ -2,7 +2,8 @@ using Microsoft.EntityFrameworkCore;
 using RetailSystem.Data;
 using RetailSystem.Domain;
 
-// Pass another connection string as the first argument to use a different SQL Server
+// Pass another connection string as the first argument to use a different SQL Server.
+// WARNING: the database named in it is deleted and created again.
 var connectionString = args.Length > 0
     ? args[0]
     : "Server=(localdb)\\MSSQLLocalDB;Database=RetailSystemDemo;Trusted_Connection=True";

@@ -186,7 +186,8 @@ public class InventoryService
         }
         catch
         {
-            await transaction.RollbackAsync();
+            // The using statement rolls back. An explicit rollback here would
+            // hide the real error when the connection is lost.
             _context.ChangeTracker.Clear();
             throw;
         }

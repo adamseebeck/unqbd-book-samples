@@ -12,7 +12,7 @@ The InventoryManagement solution from Chapter 13 with connection resiliency, Azu
 ## How to run it on your own computer
 
 1. Open InventoryManagement.slnx in Visual Studio.
-2. In the Package Manager Console, choose InventoryManagement.Data as the default project and run Update-Database.
+2. In the Package Manager Console, choose InventoryManagement.Data as the default project and run Update-Database. If you created InventoryDev with your own migration, use another database name in appsettings.Development.json.
 3. Run InventoryManagement.API and open /health.
 
 To create the deployment script again, run this in this folder:

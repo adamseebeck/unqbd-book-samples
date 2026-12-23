@@ -2,7 +2,7 @@
 
 The RetailInventory solution after Chapter 5. It adds InventoryService (create, update, delete and bulk import of products), OrderProcessingService (create and cancel orders in a transaction) and two migrations.
 
-RetailInventory.Api/Services/OrderDtos.cs has the request and import classes that the chapter describes but does not print.
+The chapter asks you to copy RetailInventory.Api/Services/OrderDtos.cs into the Services folder of your own API project. It has the small data classes that the services use: OrderItemDto, OrderStatusUpdateDto, ProductImportDto, CreateOrderRequest, OrderItemUpdateDto and OrderResult.
 
 ## What you need
 

@@ -182,15 +182,15 @@ public class RetailSystemDbContext : DbContext
 
         foreach (var entry in entries)
         {
-            if (entry.Metadata.FindProperty("ModifiedDate") != null)
-            {
-                entry.Property("ModifiedDate").CurrentValue = DateTime.UtcNow;
-            }
-
             if (entry.State == EntityState.Added
                 && entry.Metadata.FindProperty("CreatedDate") != null)
             {
                 entry.Property("CreatedDate").CurrentValue = DateTime.UtcNow;
+            }
+
+            if (entry.Metadata.FindProperty("ModifiedDate") != null)
+            {
+                entry.Property("ModifiedDate").CurrentValue = DateTime.UtcNow;
             }
         }
     }

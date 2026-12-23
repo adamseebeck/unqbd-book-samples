@@ -31,7 +31,6 @@ builder.Services.AddDbContext<InventoryDbContext>((serviceProvider, options) =>
     var connectionString = builder.Configuration
         .GetConnectionString("DefaultConnection");
 
-
     options.UseSqlServer(connectionString, sqlOptions =>
     {
         sqlOptions.EnableRetryOnFailure(

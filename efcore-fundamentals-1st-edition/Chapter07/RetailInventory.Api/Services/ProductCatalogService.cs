@@ -51,7 +51,7 @@ public class ProductCatalogService
         int totalCount = await query.CountAsync();
 
         // Apply sorting
-        query = ApplySorting(query, criteria.SortBy, criteria.SortOrder?.ToLower() == "desc")
+        query = ApplySorting(query, criteria.SortBy, criteria.SortOrder?.ToLowerInvariant() == "desc")
             .ThenBy(p => p.Id);
 
         // Project to DTO before pagination to reduce data transfer
@@ -115,7 +115,7 @@ public class ProductCatalogService
         string sortBy,
         bool descending)
     {
-        return (sortBy?.ToLower(), descending) switch
+        return (sortBy?.ToLowerInvariant(), descending) switch
         {
             ("price", true) => query.OrderByDescending(p => p.Price),
             ("price", false) => query.OrderBy(p => p.Price),
@@ -146,23 +146,6 @@ public class PagedResult<T>
     public int PageNumber { get; set; }
     public int PageSize { get; set; }
     public int TotalPages => (int)Math.Ceiling(TotalCount / (double)PageSize);
-}
-
-public class OrderDetailsDto
-{
-    public int OrderId { get; set; }
-    public DateTime OrderDate { get; set; }
-    public string CustomerName { get; set; } = string.Empty;
-    public decimal TotalAmount { get; set; }
-    public List<OrderItemDetailsDto> Items { get; set; } = new();
-}
-
-public class OrderItemDetailsDto
-{
-    public string ProductName { get; set; } = string.Empty;
-    public int Quantity { get; set; }
-    public decimal UnitPrice { get; set; }
-    public string Category { get; set; } = string.Empty;
 }
 
 public class ProductSummaryDto

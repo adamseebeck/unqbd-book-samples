@@ -10,11 +10,12 @@ The InventoryManagement solution that Chapters 9 to 16 build on: an API project,
 
 ## Starting files
 
-If you are building the solution yourself, copy these three files into the same places in yours:
+If you are building the solution yourself, copy these four files into the same places in yours:
 
 - InventoryManagement.Domain/Entities/Entities.cs: the entity classes
 - InventoryManagement.Data/Configurations/Configurations.cs: one configuration class for each entity, with the sample data
 - InventoryManagement.Data/InventoryDbContext.cs: the DbContext
+- InventoryManagement.Application/OrderProcessingModels.cs: the request and result classes that OrderProcessingService uses
 
 ## How to run it
 

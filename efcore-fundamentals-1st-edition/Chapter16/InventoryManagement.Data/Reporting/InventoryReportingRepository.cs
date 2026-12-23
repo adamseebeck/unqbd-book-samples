@@ -92,6 +92,8 @@ public class InventoryReportingRepository
 
     public async Task PurgeOldAuditLogsAsync(int retentionDays)
     {
+        ArgumentOutOfRangeException.ThrowIfNegative(retentionDays);
+
         var cutoffDate = DateTime.UtcNow.AddDays(-retentionDays);
 
         var deletedCount = await _context.InventoryAuditLogs

@@ -12,6 +12,7 @@ The API has no permission checks, so anyone who can reach it can read customer d
 
 ## Files the chapter asks you to copy
 
+- InventoryManagement.API/Models/ProductListDto.cs
 - InventoryManagement.API/Models/ProductRequests.cs
 - InventoryManagement.API/Models/OrderDtos.cs
 - InventoryManagement.Domain/Specifications/OrderSearchSpecification.cs

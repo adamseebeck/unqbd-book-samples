@@ -42,6 +42,7 @@ public class ProductQueries
                 Name = reader.GetString(1),
                 Sku = reader.GetString(2),
                 StockQuantity = reader.GetInt32(3),
+                CategoryId = reader.GetInt32(4),
                 Category = new Category
                 {
                     CategoryId = reader.GetInt32(4),

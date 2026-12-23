@@ -23,8 +23,16 @@ To create the deployment script again, run this in this folder:
 ## Before you deploy
 
 - Change the vault address in InventoryManagement.API/appsettings.Production.json and store the connection string in the vault as ConnectionStrings--DefaultConnection.
-- Create the three repository secrets that .github/workflows/deploy.yml uses, and change its app-name.
+- Create the three repository secrets that .github/workflows/deploy.yml uses (see below), and change its app-name.
 - Add authentication and authorization. The API has no permission checks.
+
+## The three repository secrets
+
+Create them in GitHub under Settings, Secrets and variables, Actions.
+
+- AZURE_CREDENTIALS: the JSON for a service principal. Create it with `az ad sp create-for-rbac` and its `--json-auth` option. Also pass `--role` and `--scopes`, because the command gives no role by itself: the SQL Security Manager role on the resource group of the database is enough for the firewall rule that sql-action creates.
+- AZURE_SQL_CONNECTION_STRING: the connection string of a database user that may change the schema.
+- AZURE_PUBLISH_PROFILE: the contents of the file you get from Download publish profile on the web app's Overview page. This only works when basic authentication is turned on for the app. For a Linux web app, first set the app setting WEBSITE_WEBDEPLOY_USE_SCM to true, then download the profile.
 
 ## Where to look
 

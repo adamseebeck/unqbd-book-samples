@@ -94,6 +94,8 @@ public class InventoryOptimizationService
         int categoryId,
         decimal discountPercent)
     {
+        ArgumentOutOfRangeException.ThrowIfGreaterThan(discountPercent, 100);
+
         var multiplier = 100 - discountPercent;
 
         var affected = await _context.Products
@@ -117,6 +119,8 @@ public class InventoryOptimizationService
     // Bulk cleanup of aged data
     public async Task<int> CleanupOldTransactionsAsync(int daysToRetain)
     {
+        ArgumentOutOfRangeException.ThrowIfNegative(daysToRetain);
+
         var cutoff = DateTime.UtcNow.AddDays(-daysToRetain);
 
         return await _context.InventoryTransactions

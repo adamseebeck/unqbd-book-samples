@@ -2,7 +2,7 @@
 
 A small solution, RetailSystem, that shows inheritance in one table, owned addresses, value converters, shadow properties, soft deletes, and a raw SQL report.
 
-- RetailSystem.Domain: the entities
+- RetailSystem.Domain: the entities. The chapter asks you to copy SupportingEntities.cs, which has OrderItem, Supplier and OrderStatus, into your own Domain project.
 - RetailSystem.Data: the DbContext, the Money converter, and the supplier report
 - RetailSystem.Demo: a console program that removes a product and an order, then shows that both rows are still in the database
 

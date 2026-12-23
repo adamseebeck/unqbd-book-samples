@@ -25,7 +25,7 @@ From the command line, in this folder:
 - InventoryManagement.API/Program.cs: the Full Example, together with the parts kept from Chapter 15
 - InventoryManagement.API/SlowQueryInterceptor.cs: reports commands that take longer than 500 milliseconds
 - InventoryManagement.API/EfCoreDiagnosticObserver.cs: the alternative from Step 5, not registered in Program.cs
-- InventoryManagement.API/Controllers/OrderController.cs: a tagged query
+- InventoryManagement.API/Controllers/OrderController.cs: a tagged query, with the OrderDto class and the MapToDto method that the chapter does not print
 - InventoryManagement.Application/OrderProcessingService.cs: FetchOrderForProcessingAsync, the tagged query from Step 2
 
 The API has no permission checks, so do not publish it as it is.

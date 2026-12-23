@@ -2,6 +2,8 @@
 
 The RetailInventory solution after Chapter 6. It adds ProductCatalogService (paging, filtering, projections and order details), the IsActive flag on Product and its migration.
 
+The chapter asks you to copy RetailInventory.Api/Services/OrderDetailsDto.cs into the Services folder of your own API project. It has the two result classes of GetOrderDetailsAsync.
+
 ## What you need
 
 - .NET 10 SDK

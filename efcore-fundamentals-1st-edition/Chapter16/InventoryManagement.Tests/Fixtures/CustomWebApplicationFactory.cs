@@ -30,7 +30,7 @@ public class CustomWebApplicationFactory : WebApplicationFactory<Program>
 
             // BuildServiceProvider is acceptable here for test initialization
             // despite being an anti-pattern in production ConfigureServices
-            var sp = services.BuildServiceProvider();
+            using var sp = services.BuildServiceProvider();
             using var scope = sp.CreateScope();
             var db = scope.ServiceProvider.GetRequiredService<InventoryDbContext>();
             db.Database.Migrate();

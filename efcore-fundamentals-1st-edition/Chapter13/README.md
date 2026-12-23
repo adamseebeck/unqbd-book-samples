@@ -9,6 +9,13 @@ The InventoryManagement solution from Chapter 12 with the reporting repository, 
 - Visual Studio 2026 (version 18.0 or later), or any editor and the command line
 - Docker Desktop, running, only for the tests from Chapter 12
 
+## Files the chapter asks you to copy
+
+- InventoryManagement.Domain/Entities/Entities.cs and InventoryManagement.Data/InventoryDbContext.cs: the model with InventoryTransaction, InventoryAuditLog and PaymentDetail. They replace your own files, so put back anything you added in an Activity.
+- InventoryManagement.Data/Reporting/ReportDtos.cs: the result classes of Steps 1 and 2
+- InventoryManagement.Application/OptimizationDtos.cs: the result classes of the Full Example
+- InventoryManagement.API/Controllers/DashboardController.cs: shows the Full Example at /api/dashboard. It has no sign-in check.
+
 ## How to run it
 
 1. Open InventoryManagement.slnx in Visual Studio.

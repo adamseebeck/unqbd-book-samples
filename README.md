@@ -16,6 +16,7 @@ Example code and activity solutions for the unQbd technical books by Adam Seebec
 | [ASP.NET Core APIs Fundamentals, Second Edition](aspnet-core-apis-fundamentals-2nd-edition/) | Building Modern Web APIs with .NET 11 |
 | [ASP.NET Core APIs Fundamentals, First Edition](aspnet-core-apis-fundamentals-1st-edition/) | Building Modern Web APIs with .NET 10 |
 | [AI-Powered Applications with .NET Fundamentals, Second Edition](ai-powered-applications-dotnet-2nd-edition/) | Building Intelligent Applications with .NET 11 |
+| [Building AI Agents with Google ADK for Go, First Edition](building-ai-agents-google-adk-go-1st-edition/) | Production Patterns for Multi-Agent Systems, Observability, and Secure Tool Use |
 
 You can read and copy any file in your browser. To run the examples, clone this repository or download it as a ZIP with the green **Code** button, then follow the book folder's README.
 

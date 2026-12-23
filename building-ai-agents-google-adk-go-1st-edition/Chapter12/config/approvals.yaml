@@ -1,0 +1,19 @@
+version: "1"
+default_timeout: 15m
+rules:
+  - action_type: rollback
+    require_approval: true
+    timeout: 15m
+    approvers: [alice, bob]
+  - action_type: page
+    require_approval: true
+    timeout: 5m
+    approvers: [alice, bob]
+  - action_type: customer_update
+    require_approval: true
+    timeout: 10m
+    approvers: [carol]
+  - action_type: database_migration
+    require_approval: true
+    timeout: 15m
+    approvers: [alice]

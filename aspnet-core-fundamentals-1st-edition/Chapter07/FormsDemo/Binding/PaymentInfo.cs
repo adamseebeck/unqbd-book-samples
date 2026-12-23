@@ -21,7 +21,8 @@ public class PaymentInfoModelBinder : IModelBinder
 {
     public async Task BindModelAsync(ModelBindingContext bindingContext)
     {
-        var typeResult = bindingContext.ValueProvider.GetValue("Payment.Type");
+        var typeResult = bindingContext.ValueProvider.GetValue(
+            ModelNames.CreatePropertyModelName(bindingContext.ModelName, "Type"));
         PaymentInfo? instance = typeResult.FirstValue switch
         {
             "credit" => new CreditCardInfo(),

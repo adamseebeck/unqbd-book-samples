@@ -13,7 +13,7 @@ public class InventoryItem
     public void IncreaseStock(int quantity)
     {
         ArgumentOutOfRangeException.ThrowIfNegativeOrZero(quantity);
-        Quantity += quantity;
+        Quantity = checked(Quantity + quantity);
     }
 
     public void DecreaseStock(int quantity)

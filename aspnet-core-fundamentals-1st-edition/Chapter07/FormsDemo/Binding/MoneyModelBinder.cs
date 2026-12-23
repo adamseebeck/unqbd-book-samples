@@ -7,12 +7,15 @@ public class MoneyModelBinder : IModelBinder
         var valueProvider = bindingContext.ValueProvider;
 
         // Try form-encoded: Amount=100&Currency=USD
-        var amountResult = valueProvider.GetValue(bindingContext.ModelName + ".Amount");
-        var currencyResult = valueProvider.GetValue(bindingContext.ModelName + ".Currency");
+        var amountResult = valueProvider.GetValue(
+            ModelNames.CreatePropertyModelName(bindingContext.ModelName, "Amount"));
+        var currencyResult = valueProvider.GetValue(
+            ModelNames.CreatePropertyModelName(bindingContext.ModelName, "Currency"));
 
         if (amountResult != ValueProviderResult.None && currencyResult != ValueProviderResult.None)
         {
-            if (decimal.TryParse(amountResult.FirstValue, out var amount) &&
+            // Read the number the way the sender wrote it (12.50 or 12,50)
+            if (decimal.TryParse(amountResult.FirstValue, amountResult.Culture, out var amount) &&
                 !string.IsNullOrEmpty(currencyResult.FirstValue))
             {
                 try
@@ -37,7 +40,7 @@ public class MoneyModelBinder : IModelBinder
             // Try single value format: "100 USD"
             var singleValue = valueProvider.GetValue(bindingContext.ModelName);
             if (singleValue != ValueProviderResult.None &&
-                TryParseMoney(singleValue.FirstValue, out var money))
+                TryParseMoney(singleValue.FirstValue, singleValue.Culture, out var money))
             {
                 bindingContext.Result = ModelBindingResult.Success(money);
             }
@@ -51,13 +54,14 @@ public class MoneyModelBinder : IModelBinder
         return Task.CompletedTask;
     }
 
-    private static bool TryParseMoney(string? input, out Money money)
+    private static bool TryParseMoney(
+        string? input, IFormatProvider culture, out Money money)
     {
         money = null!;
         if (string.IsNullOrWhiteSpace(input)) return false;
 
         var parts = input.Split(' ', StringSplitOptions.RemoveEmptyEntries);
-        if (parts.Length == 2 && decimal.TryParse(parts[0], out var amt))
+        if (parts.Length == 2 && decimal.TryParse(parts[0], culture, out var amt))
         {
             try
             {

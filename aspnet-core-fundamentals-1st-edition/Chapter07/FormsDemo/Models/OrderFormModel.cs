@@ -5,10 +5,10 @@ public class OrderFormModel : IValidatableObject
     public List<LineItemModel> LineItems { get; set; } = new();
 
     [Required]
-    public DateTime DeliveryDate { get; set; }
+    public DateTime? DeliveryDate { get; set; }
 
     [Required]
-    public DateTime OrderDate { get; set; }
+    public DateTime? OrderDate { get; set; }
 
     public IEnumerable<ValidationResult> Validate(ValidationContext validationContext)
     {

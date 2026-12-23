@@ -142,18 +142,20 @@ app.MapPost("/api/auth/refresh", async (
         .Include(r => r.User)
         .FirstOrDefaultAsync(r => r.Token == tokenHash);
 
-    // A replaced token is used again, so someone may have a copy.
-    // End every session of this user.
-    if (refreshToken?.IsRevoked == true)
-    {
-        await dbContext.RefreshTokens
-            .Where(r => r.UserId == refreshToken.UserId
-                && r.Revoked == null)
-            .ExecuteUpdateAsync(setters => setters
-                .SetProperty(r => r.Revoked, DateTime.UtcNow));
-    }
+    if (refreshToken == null)
+        return Results.Unauthorized();
 
-    if (refreshToken == null || !refreshToken.IsActive)
+    // End every session of this user
+    Task EndSessionsAsync() => dbContext.RefreshTokens
+        .Where(r => r.UserId == refreshToken.UserId && r.Revoked == null)
+        .ExecuteUpdateAsync(setters => setters
+            .SetProperty(r => r.Revoked, DateTime.UtcNow));
+
+    // A replaced token is used again, so someone may have a copy
+    if (refreshToken.IsRevoked)
+        await EndSessionsAsync();
+
+    if (!refreshToken.IsActive)
         return Results.Unauthorized();
 
     var newToken = GenerateRefreshToken();
@@ -175,7 +177,9 @@ app.MapPost("/api/auth/refresh", async (
     }
     catch (DbUpdateConcurrencyException)
     {
-        return Results.Unauthorized(); // Another request used this token first
+        // Another request used this token at the same moment
+        await EndSessionsAsync();
+        return Results.Unauthorized();
     }
 
     var accessToken = tokenService.GenerateAccessToken(refreshToken.User);

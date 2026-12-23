@@ -8,7 +8,7 @@ public class MoneyModelBinder : IModelBinder
 
         if (amountValue.FirstValue != null && currencyValue.FirstValue != null)
         {
-            if (decimal.TryParse(amountValue.FirstValue, out var amount))
+            if (decimal.TryParse(amountValue.FirstValue, amountValue.Culture, out var amount))
             {
                 try
                 {

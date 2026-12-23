@@ -2,7 +2,8 @@
 @model PaymentModel
 <form method="post">
     <div asp-validation-summary="All"></div>
-    <select name="Payment.Type">
+    <label for="paymentType">Payment type</label>
+    <select id="paymentType" name="Payment.Type">
         <option value="credit">Credit card</option>
         <option value="bank">Bank transfer</option>
     </select>

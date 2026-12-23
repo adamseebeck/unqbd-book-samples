@@ -67,7 +67,8 @@ app.MapPost("/api/upload-streaming", async (HttpContext context) =>
 {
     // Manually validate antiforgery for streaming endpoints
     var antiforgery = context.RequestServices.GetRequiredService<IAntiforgery>();
-    if (!await antiforgery.IsRequestValidAsync(context))
+    if (!context.Request.Headers.ContainsKey("X-CSRF-TOKEN")
+        || !await antiforgery.IsRequestValidAsync(context))
     {
         return Results.BadRequest("Missing or invalid antiforgery token");
     }
